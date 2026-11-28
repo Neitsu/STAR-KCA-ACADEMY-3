@@ -156,6 +156,9 @@
     .circle-btn:hover { color: var(--tarot-gold); }
     .circle-btn.active { background: rgba(226, 185, 97, 0.14); color: var(--tarot-gold); border-color: var(--tarot-gold); font-weight: 600; box-shadow: 0 0 10px rgba(226, 185, 97, 0.18); }
 
+    /* Slim Sticky Circle Bar (Mobile only — hidden on Desktop) */
+    .mobile-circle-sticky { display: none; }
+
     nav { display: flex; gap: 0.42rem; flex-wrap: wrap; }
     .nav-link {
       text-decoration: none; color: var(--text); background: var(--panel);
@@ -201,6 +204,8 @@
     h2 { font-size: clamp(1.35rem, 3vw, 1.95rem); text-transform: uppercase; margin-top: 0; }
     h3 { font-size: 1.18rem; text-transform: uppercase; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
     .small { color: var(--muted); font-size: 0.84rem; }
+    .inline-link { color: var(--text); text-decoration: none; border-bottom: 1px dotted rgba(226,185,97,0.45); transition: color 0.2s, border-color 0.2s; }
+    .inline-link:hover { color: var(--tarot-gold); border-bottom-color: var(--tarot-gold); }
     
     .filters { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 1rem; align-items: center; }
     input, select { border-radius: 4px; border: 1px solid var(--line); outline: none; background: var(--bg); color: var(--text); padding: 0.6rem 0.8rem; transition: all 0.3s; font-family: 'Poppins'; font-size: 0.86rem; }
@@ -282,7 +287,7 @@
     .tarot-image-container { position: absolute; top: 74px; width: 100%; height: 230px; display: flex; justify-content: center; align-items: center; }
     .tarot-image-container img { max-width: 94%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.65)); transition: filter 0.3s ease, transform 0.3s ease; }
 
-    .tarot-badge { position: absolute; bottom: 50px; z-index: 3; font-size: 0.6rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; white-space: nowrap; }
+    .tarot-badge { position: absolute; bottom: 50px; z-index: 3; font-size: 0.6rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; white-space: nowrap; border: 1px solid transparent; }
     .tarot-rank { position: absolute; bottom: 16px; color: var(--tarot-gold); font-family: 'Cinzel', serif; font-size: 0.98rem; letter-spacing: 3px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 
     .theme-sun .front-symbol::before { content: '✹'; font-size: 2.8rem; }
@@ -320,8 +325,9 @@
     .pill { display: inline-block; padding: 0.24rem 0.62rem; border-radius: 4px; font-size: 0.68rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; border: 1px solid; }
     .safe { background: rgba(226, 185, 97, 0.08); color: var(--tarot-gold); border-color: var(--tarot-gold); }
     .nominee { background: var(--tarot-danger); color: #ffffff; border-color: var(--tarot-danger); }
-    .saved_judges, .saved_public { background: #141414; color: var(--tarot-gold); border-color: var(--tarot-gold-dim); }
-    .eliminated-pill, .forfeit-pill { background: var(--tarot-ash-dark); color: #8c8c96; border-color: var(--tarot-ash); }
+    .saved_judges { background: #141414; color: var(--tarot-gold); border-color: var(--tarot-gold); }
+    .saved_public { background: rgba(110, 231, 183, 0.12); color: var(--tarot-up); border-color: rgba(110, 231, 183, 0.55); }
+    .eliminated-pill, .forfeit-pill { background: var(--tarot-ash-dark); color: #9c9ca8; border-color: var(--tarot-ash); }
     .tbd { background: var(--panel2); color: var(--muted); border-color: var(--line); }
     .winner { background: var(--tarot-gold); color: var(--bg); border-color: var(--tarot-gold); font-weight: 800; box-shadow: 0 0 15px rgba(226, 185, 97, 0.45); }
     
@@ -347,6 +353,34 @@
     .btn:hover { background: var(--tarot-gold); color: var(--bg); box-shadow: 0 0 15px var(--tarot-gold-dim); }
     .btn-primary { background: var(--tarot-gold); color: var(--bg); }
     .btn-primary:hover { background: #f0ca70; box-shadow: 0 0 22px rgba(226, 185, 97, 0.45); }
+    .btn-disabled {
+      background: #18181b; color: #777; border-color: #333;
+      cursor: not-allowed; pointer-events: none;
+    }
+
+    /* Rituals (Performances) Cards on Profile — Zero horizontal clipping on Mobile! */
+    .rituals-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.85rem; }
+    .ritual-card {
+      background: #0d0d0d; border: 1px solid var(--line); border-left: 3px solid var(--tarot-gold);
+      border-radius: 6px; padding: 0.85rem 1rem;
+      display: flex; flex-direction: column; gap: 0.55rem;
+    }
+    .ritual-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .ritual-cycle-tag {
+      font-family: 'Cinzel', serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 1.4px;
+      color: var(--tarot-gold); text-transform: uppercase;
+    }
+    .ritual-song-title {
+      font-size: 0.92rem; font-weight: 600; color: var(--text); line-height: 1.4;
+      white-space: normal; word-break: break-word;
+    }
+    .ritual-song-sub {
+      font-size: 0.8rem; color: var(--muted); line-height: 1.4;
+      white-space: normal; word-break: break-word;
+    }
+    .ritual-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.15rem; }
     
     .profile-nav { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
     .profile-nav-spacer { margin-left: auto; }
@@ -359,14 +393,19 @@
     .chip { display: inline-block; border: 1px solid var(--tarot-gold); border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.74rem; background: rgba(226,185,97,0.1); font-weight: 600; }
     .bonus-pill { display: inline-block; background: rgba(226, 185, 97, 0.18); border: 1px solid var(--tarot-gold); color: #FFF5CC; font-family: 'Cinzel', serif; font-size: 0.65rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-left: 5px; }
 
-    /* Sticky left columns on Alignment table for effortless horizontal scroll */
+    /* Sticky left columns on Alignment & Profile tables */
     .rankings-table th:nth-child(1),
     .rankings-table td:nth-child(1) {
-      position: sticky; left: 0; z-index: 3; background: #121212; min-width: 48px;
+      position: sticky; left: 0; z-index: 3; background: #121212; min-width: 44px;
     }
     .rankings-table th:nth-child(2),
     .rankings-table td:nth-child(2) {
-      position: sticky; left: 48px; z-index: 3; background: #121212;
+      position: sticky; left: 44px; z-index: 3; background: #121212;
+      box-shadow: 6px 0 12px rgba(0, 0, 0, 0.55);
+    }
+    .cycles-table th:nth-child(1),
+    .cycles-table td:nth-child(1) {
+      position: sticky; left: 0; z-index: 3; background: #121212;
       box-shadow: 6px 0 12px rgba(0, 0, 0, 0.55);
     }
 
@@ -505,9 +544,13 @@
     .quota-card strong { display: block; font-family: 'Cinzel', serif; font-size: 1.35rem; color: var(--text); }
     .quota-card.shadow-quota strong { color: var(--tarot-danger); }
 
-    .vote-row { margin-bottom: 1rem; background: #0e0e0e; padding: 0.9rem 1.05rem; border-radius: 6px; border: 1px solid var(--line); }
+    .vote-row { margin-bottom: 0.9rem; background: #0e0e0e; padding: 0.88rem 1.05rem; border-radius: 6px; border: 1px solid var(--line); }
+    .vote-row.vote-eliminated { opacity: 0.75; border-color: #26262a; }
+    .vote-name-link { font-family: 'Cinzel', serif; font-size: 1.04rem; font-weight: 700; color: var(--tarot-gold); text-decoration: none; }
+    .vote-name-link:hover { color: #FFF5CC; text-decoration: underline; }
     .bar { width: 100%; height: 7px; background: #222; border-radius: 999px; overflow: hidden; margin-top: 0.5rem; }
     .bar > span { display: block; height: 100%; background: var(--tarot-gold); transition: width 0.6s ease; box-shadow: 0 0 10px rgba(226, 185, 97, 0.5); }
+    .vote-row.vote-eliminated .bar > span { background: #686874; box-shadow: none; }
 
     .grimoire-intro { text-align: center; max-width: 820px; margin: 0 auto 2rem; padding: 1.6rem; background: #0d0d0d; border: 1px solid var(--tarot-gold-dim); border-radius: 6px; }
     .grimoire-motto { font-family: 'Cinzel', serif; color: var(--tarot-gold); letter-spacing: 4px; font-size: 0.82rem; text-transform: uppercase; margin-bottom: 0.7rem; display: block; }
@@ -540,22 +583,31 @@
     @media (max-width: 768px) {
       .container { width: 94vw; }
 
-      /* Header défile normalement pour libérer 100% de l'écran */
-      header { position: relative; box-shadow: 0 4px 16px rgba(0,0,0,0.55); }
+      /* Brand défile normalement ; seule la barre 1 ligne des 4 Cercles reste collée en haut */
+      header { position: relative; border-bottom: none; box-shadow: none; }
+      header .circle-switcher { display: none; }
       .topbar {
-        min-height: auto; padding: 0.7rem 0 0.8rem; gap: 0.6rem;
-        flex-direction: column; align-items: stretch; text-align: center;
+        min-height: auto; padding: 0.65rem 0 0.5rem; gap: 0.4rem;
+        flex-direction: column; align-items: center; text-align: center;
       }
-      .brand h1 { font-size: 1.22rem; letter-spacing: 3px; }
-      .brand p { font-size: 0.64rem; letter-spacing: 1.6px; }
+      .brand h1 { font-size: 1.2rem; letter-spacing: 3px; }
+      .brand p { font-size: 0.62rem; letter-spacing: 1.5px; }
 
-      /* Sélecteur des 4 Cercles sur 1 ligne sans scroll */
-      .circle-switcher {
+      .mobile-circle-sticky {
+        display: block;
+        position: sticky; top: 0; z-index: 45;
+        background: rgba(10, 10, 10, 0.96);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--tarot-gold-dim);
+        padding: 0.4rem 3vw;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.65);
+      }
+      .mobile-circle-sticky .circle-switcher {
         width: 100%; display: grid; grid-template-columns: repeat(4, 1fr);
         gap: 3px; padding: 3px;
       }
       .circle-btn {
-        padding: 0.42rem 0.2rem; font-size: 0.68rem; letter-spacing: 0.4px; gap: 3px;
+        padding: 0.38rem 0.2rem; font-size: 0.68rem; letter-spacing: 0.4px; gap: 3px;
       }
 
       /* Barre de 4 onglets fixe en bas d'écran (navigation au pouce) */
@@ -575,12 +627,12 @@
       }
       .nav-link .nav-ico { display: block; font-size: 0.95rem; }
 
-      main { padding: 1rem 0 calc(5.6rem + env(safe-area-inset-bottom)); }
+      main { padding: 0.9rem 0 calc(5.6rem + env(safe-area-inset-bottom)); }
       #site-toast { bottom: calc(76px + env(safe-area-inset-bottom)); right: 14px; left: 14px; text-align: center; }
 
       .card-paper { padding: 1rem 0.95rem; margin-bottom: 1.1rem; }
-      h2 { font-size: 1.22rem; letter-spacing: 1.6px; }
-      h3 { font-size: 1rem; letter-spacing: 1.4px; }
+      h2 { font-size: 1.2rem; letter-spacing: 1.5px; }
+      h3 { font-size: 1rem; letter-spacing: 1.3px; }
 
       /* Compteurs Initiates compacts en 1 barre horizontale */
       .kpi-strip {
@@ -630,14 +682,14 @@
         letter-spacing: 1.1px; gap: 4px;
       }
 
-      /* Tableau Alignment lisible sur mobile */
+      /* Tableau Alignment & Book of Cycles lisibles sur mobile */
       table { font-size: 0.76rem; }
       th { font-size: 0.68rem; padding: 0.55rem 0.4rem; letter-spacing: 0.8px; }
       td { padding: 0.55rem 0.4rem; }
       .rankings-table th:nth-child(1),
-      .rankings-table td:nth-child(1) { min-width: 38px; width: 38px; }
+      .rankings-table td:nth-child(1) { min-width: 36px; width: 36px; }
       .rankings-table th:nth-child(2),
-      .rankings-table td:nth-child(2) { left: 38px; max-width: 112px; overflow: hidden; text-overflow: ellipsis; }
+      .rankings-table td:nth-child(2) { left: 36px; max-width: 112px; overflow: hidden; text-overflow: ellipsis; }
       .pill { font-size: 0.6rem; padding: 0.16rem 0.42rem; letter-spacing: 0.5px; }
 
       /* The Scale quotas en 2x2 compact */
@@ -657,6 +709,10 @@
       .oracles-grid { grid-template-columns: 1fr; gap: 0.85rem; }
       .prophecies-grid { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
       .prophecy-card { min-height: 150px; padding: 0.9rem 0.5rem; }
+      /* 7e Prophétie mise en valeur sur toute la largeur */
+      .prophecy-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1; min-height: auto; padding: 1rem 0.85rem;
+      }
       .inline-record-banner { justify-content: center; text-align: center; }
     }
   </style>
@@ -771,7 +827,7 @@
 </div>
 
 <!-- ==========================================
-     ACADEMY DASHBOARD (4 TABS + MOBILE BOTTOM BAR)
+     ACADEMY DASHBOARD (4 TABS + STICKY MOBILE CIRCLE BAR)
      ========================================== -->
 <div id="app-dashboard">
   <header>
@@ -797,6 +853,16 @@
     </div>
   </header>
 
+  <!-- Slim 1-row sticky Circle switcher on mobile (lets users switch Circles on any page) -->
+  <div class="mobile-circle-sticky">
+    <div class="circle-switcher">
+      <button class="circle-btn" data-team="Global" onclick="switchTeam('Global')">☉ Global</button>
+      <button class="circle-btn" data-team="Soleil" onclick="switchTeam('Soleil')">✹ Sun</button>
+      <button class="circle-btn" data-team="Lune" onclick="switchTeam('Lune')">☾ Moon</button>
+      <button class="circle-btn" data-team="Etoile" onclick="switchTeam('Etoile')">✦ Star</button>
+    </div>
+  </div>
+
   <main class="container">
     <section id="contestants" class="page active"></section>
     <section id="profile" class="page"></section>
@@ -807,7 +873,7 @@
 </div>
 
 <!-- ========== FIN DE LA PARTIE 1 / 2 (COLLER LA PARTIE 2 JUSTE EN DESSOUS) ========== -->
-<script>
+  <script>
 // ==========================================
 // 1. OFFICIAL CONFIGURATION, EXACT GIDS & 7 PROPHECY LINKS
 // ==========================================
@@ -843,6 +909,7 @@ const PROPHECIES = [
 ];
 
 const ROUND_ORDER = ["PRERANK", "ROUND_1", "ROUND_2", "ROUND_3", "ROUND_4", "FINAL"];
+const ROUND_GLOBAL_FALLBACKS = { PRERANK: 48, ROUND_1: 48, ROUND_2: 39, ROUND_3: 30, ROUND_4: 21, FINAL: 12 };
 const ROUND_LABELS = {
   PRERANK: "Pre-Rank",
   ROUND_1: "Round 1",
@@ -864,8 +931,8 @@ const STATUS_LABELS = {
 const STATUS_SHORT_LABELS = {
   safe: "Safe",
   nominee: "Shadow",
-  saved_judges: "Oracle",
-  saved_public: "Scale",
+  saved_judges: "Oracle's Grace",
+  saved_public: "Scale's Grace",
   eliminated: "Consumed",
   forfeit: "No Record",
   winner: "CHOSEN",
@@ -891,7 +958,7 @@ let liveClocksInterval = null;
 let cardEnterTimeout = null;
 
 const state = {
-  data: { contestants: [], rounds: [], submissions: [], scores: [], judge_rankings: [], round_status: [], votes_live: [] },
+  data: { contestants: [], rounds: [], populatedRounds: new Set(['PRERANK']), submissions: [], scores: [], judge_rankings: [], round_status: [], votes_live: [] },
   liveConfig: {
     active_round: "",
     record_label: "",
@@ -906,7 +973,7 @@ const state = {
   selectedRankingsRound: null,
   userPickedRankingsRound: false,
   rankingView: "default",
-  webFocusContestant: "all",
+  webFocusContestant: "auto",
   votesRound: "ROUND_1",
   userPickedVotesRound: false,
   searchQuery: "",
@@ -959,7 +1026,7 @@ function initCelestialSparks() {
     h = cvs.height = window.innerHeight;
   });
 
-  const particleCount = window.innerWidth <= 768 ? 32 : 60;
+  const particleCount = window.innerWidth <= 768 ? 30 : 58;
   const particles = Array.from({ length: particleCount }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
@@ -994,7 +1061,7 @@ function initCelestialSparks() {
 }
 
 // ==========================================
-// 3. FLEXIBLE PARIS DATE PARSER & CLOCKS (DISCRETE RECORD + VOTES)
+// 3. FLEXIBLE PARIS DATE PARSER & CLOCKS
 // ==========================================
 function parseParisDeadline(raw) {
   const s = String(raw || '').trim();
@@ -1048,6 +1115,11 @@ function formatDeadlineDisplay(ts) {
   }
 }
 
+function isVotingCurrentlyClosed() {
+  const voteTs = parseParisDeadline(state.liveConfig.vote_deadline);
+  return Boolean(voteTs && voteTs <= Date.now());
+}
+
 function updateLiveClocksUI() {
   const now = Date.now();
   const cfg = state.liveConfig;
@@ -1076,7 +1148,8 @@ function updateLiveClocksUI() {
   const vClock  = document.getElementById('voteCdClock');
   if (vBanner && vTitle && vSub && vClock) {
     const voteTs = parseParisDeadline(cfg.vote_deadline);
-    if (voteTs && voteTs > now) {
+    const isCfgRound = !cfg.vote_round || cfg.vote_round === state.votesRound;
+    if (isCfgRound && voteTs && voteTs > now) {
       vBanner.classList.remove('closed');
       vTitle.textContent = `✦ ${getRoundLabel(state.votesRound).toUpperCase()} — VOTING CLOSES IN`;
       vSub.textContent = `Public vote deadline: ${formatDeadlineDisplay(voteTs)}`;
@@ -1140,7 +1213,7 @@ function updateCircleSwitcherUI() {
 function switchTeam(teamFilter) {
   state.activeTeam = teamFilter;
   state.rankingView = 'default';
-  state.webFocusContestant = 'all';
+  state.webFocusContestant = 'auto';
   updateCircleSwitcherUI();
   renderAll();
 }
@@ -1148,7 +1221,7 @@ function switchTeam(teamFilter) {
 function entrerAcademie(teamFilter) {
   state.activeTeam = teamFilter;
   state.rankingView = 'default';
-  state.webFocusContestant = 'all';
+  state.webFocusContestant = 'auto';
   updateCircleSwitcherUI();
   const menu = document.getElementById('landing-menu');
   const dashboard = document.getElementById('app-dashboard');
@@ -1267,7 +1340,7 @@ function handleImageFallback(img) {
 }
 
 // ==========================================
-// 6. GOOGLE SHEETS BY GID PARSER + LIVE CONFIG LOADER
+// 6. GOOGLE SHEETS PARSER, SCORING (GLOBAL BASE) & LIVE CONFIG
 // ==========================================
 function getRoundLabel(id) { return ROUND_LABELS[id] || id; }
 function normId(v) { return String(v || "").toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
@@ -1285,6 +1358,12 @@ function normalizeJudgeName(v) { return String(v || '').trim().toLowerCase(); }
 function getContestantName(id) { return String(state.data.contestants.find(c => c.id === id)?.name || '').trim() || id; }
 function colorForIndex(i) { return `hsl(${(i * 47) % 360} 65% 62%)`; }
 function isEliminatedStatus(st) { return st === 'eliminated' || st === 'forfeit'; }
+
+function getVisibleRounds() {
+  const pop = state.data.populatedRounds || new Set(['PRERANK']);
+  const out = ROUND_ORDER.filter(r => r === 'PRERANK' || pop.has(r) || r === state.latestRound);
+  return out.length ? out : ['PRERANK'];
+}
 
 function teamClassToShortLabel(tc) {
   if (tc === 'theme-sun') return '✹ Sun';
@@ -1388,7 +1467,6 @@ async function fetchSheetByGid(gid, customSheetId = null) {
   return [];
 }
 
-// Accent-safe header normalizer (so "Thème Song" and "Theme Song" both match cleanly)
 function keyNorm(k) {
   return String(k || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 }
@@ -1420,24 +1498,24 @@ function statusLabel(status, compact = false) {
 }
 function getFirstEliminatedRoundIndex(contestantId) { return ROUND_ORDER.findIndex(round => isEliminatedStatus(getStatus(round, contestantId))); }
 
-function getActiveCountForRound(roundId, teamClass) {
+// Total global contestants entering a round (including that round's DNR/forfeits: R1=48, R2=39, R3=30, R4=21, FINAL=12)
+function getGlobalCountForRound(roundId) {
   const rIdx = ROUND_ORDER.indexOf(roundId);
-  const isGlobalPhase = (roundId === 'PRERANK' || roundId === 'FINAL');
   let count = 0;
   state.data.contestants.forEach(c => {
-    const cTeam = getContestantTeamForRound(c, roundId);
-    if (!isGlobalPhase && teamClass && cTeam !== teamClass) return;
     const elimIdx = getFirstEliminatedRoundIndex(c.id);
     if (elimIdx === -1 || elimIdx >= rIdx) count++;
   });
-  if (count > 0) return count;
-  if (roundId === 'FINAL') return 12;
-  return isGlobalPhase ? 48 : 16;
+  return count > 0 ? count : (ROUND_GLOBAL_FALLBACKS[roundId] || 48);
 }
 
+// Total Power: Pre-Rank (/40), Round 1+ = Vocal (/100) + Bonus + Sum((GlobalTotal + 1) - JudgeRank)
 function getPerformanceScoreByRound() {
   const out = Object.fromEntries(ROUND_ORDER.map(r => [r, {}]));
   ROUND_ORDER.forEach(round => {
+    const globalTotal = getGlobalCountForRound(round);
+    const pointsBase = globalTotal + 1; // R1: 48 + 1 = 49 (1st = 48 pts, 45th = 4 pts)
+
     state.data.contestants.forEach(c => {
       const rawScoreRec = state.data.scores.find(s => s.round_id === round && s.contestant_id === c.id);
 
@@ -1452,10 +1530,7 @@ function getPerformanceScoreByRound() {
         return;
       }
 
-      const activeCount = getActiveCountForRound(round, getContestantTeamForRound(c, round));
-      const pointsBase = activeCount + 1;
       let totalPoints = 0, hasData = false;
-
       if (rawScoreRec && Number.isFinite(rawScoreRec.total)) { totalPoints += rawScoreRec.total; hasData = true; }
       if (rawScoreRec && Number.isFinite(rawScoreRec.bonus) && rawScoreRec.bonus > 0) { totalPoints += rawScoreRec.bonus; hasData = true; }
       JUDGE_NAMES.forEach(jn => {
@@ -1558,6 +1633,7 @@ async function loadDataFromRoundGids() {
   const rowsByRound = Object.fromEntries(results);
 
   const contestantsMap = new Map();
+  const populatedRounds = new Set(['PRERANK']);
   const judge_rankings = []; const scores = []; const submissions = []; const round_status_clean = [];
 
   ROUND_ORDER.forEach((round_id) => {
@@ -1615,24 +1691,30 @@ async function loadDataFromRoundGids() {
           c.teamClass = teamClass;
         }
       }
-      if (Number.isFinite(officialRank)) judge_rankings.push({ round_id, judge_name: 'official', contestant_id: id, rank: officialRank });
-      if (Number.isFinite(overallRank)) judge_rankings.push({ round_id, judge_name: 'overall', contestant_id: id, rank: overallRank });
+
+      let hasRoundEntry = false;
+      if (Number.isFinite(officialRank)) { judge_rankings.push({ round_id, judge_name: 'official', contestant_id: id, rank: officialRank }); hasRoundEntry = true; }
+      if (Number.isFinite(overallRank)) { judge_rankings.push({ round_id, judge_name: 'overall', contestant_id: id, rank: overallRank }); hasRoundEntry = true; }
       if (Number.isFinite(perfScore) || Number.isFinite(bonusScore)) {
         scores.push({
           round_id, contestant_id: id,
           total: Number.isFinite(perfScore) ? perfScore : NaN,
           bonus: Number.isFinite(bonusScore) ? bonusScore : 0
         });
+        hasRoundEntry = true;
       }
       if (performance || group_song || link || link2) {
         submissions.push({ round_id, contestant_id: id, song_title: performance, group_song: group_song, bandlab_url: link2, youtube_url: link, notes: '' });
+        hasRoundEntry = true;
       }
-      if (statusValue) round_status_clean.push({ round_id, contestant_id: id, status: statusValue });
+      if (statusValue) { round_status_clean.push({ round_id, contestant_id: id, status: statusValue }); hasRoundEntry = true; }
 
       JUDGE_NAMES.forEach(jn => {
         const val = parseNum(pickValue(row, [jn, `${jn}_rank`, `${jn} rank`, `${jn}_score`, `${jn} score`, `${jn}_10`]));
-        if (Number.isFinite(val)) judge_rankings.push({ round_id, judge_name: jn, contestant_id: id, rank: val });
+        if (Number.isFinite(val)) { judge_rankings.push({ round_id, judge_name: jn, contestant_id: id, rank: val }); hasRoundEntry = true; }
       });
+
+      if (hasRoundEntry) populatedRounds.add(round_id);
     });
   });
 
@@ -1655,10 +1737,9 @@ async function loadDataFromRoundGids() {
     });
   });
 
-  return { contestants: [...contestantsMap.values()], rounds: [], submissions, scores, judge_rankings, round_status: round_status_clean, votes_live: [] };
+  return { contestants: [...contestantsMap.values()], rounds: [], populatedRounds, submissions, scores, judge_rankings, round_status: round_status_clean, votes_live: [] };
 }
 
-// Only treats a round as scored when actual numeric scores or rankings exist (prevents "TBD" on cards!)
 function getLatestScoredRound() {
   for (let i = ROUND_ORDER.length - 1; i >= 0; i--) {
     const round = ROUND_ORDER[i];
@@ -1676,12 +1757,7 @@ function getLatestActiveRound() {
   }
   for (let i = ROUND_ORDER.length - 1; i >= 0; i--) {
     const round = ROUND_ORDER[i];
-    if (state.data.scores.some(r => r.round_id === round && (Number.isFinite(r.total) || r.bonus > 0)) ||
-        state.data.judge_rankings.some(r => r.round_id === round && Number.isFinite(r.rank)) ||
-        state.data.round_status.some(r => r.round_id === round && r.status !== '' && !isEliminatedStatus(r.status)) ||
-        state.data.submissions.some(r => r.round_id === round && (r.song_title || r.youtube_url))) {
-      return round;
-    }
+    if (state.data.populatedRounds && state.data.populatedRounds.has(round)) return round;
   }
   return 'PRERANK';
 }
@@ -1770,18 +1846,18 @@ function sortedContestants(roundOverride = null) {
   });
 }
 
-function buildPerformanceLinksHtml(s, compact = false) {
-  const padStyle = compact ? 'padding:0.28rem 0.68rem; font-size:0.72rem;' : 'padding:0.3rem 0.7rem; font-size:0.74rem;';
+function buildPerformanceLinksHtml(s) {
+  const padStyle = 'padding:0.36rem 0.8rem; font-size:0.72rem;';
   const parts = [];
   if (s.youtube_url) {
-    const lbl1 = s.bandlab_url ? 'Ritual 1' : 'Observe Ritual';
+    const lbl1 = s.bandlab_url ? '✦ Ritual 1' : '✦ Observe Ritual';
     parts.push(`<a class="btn" style="${padStyle}" target="_blank" rel="noopener noreferrer" href="${s.youtube_url}">${lbl1}</a>`);
   }
   if (s.bandlab_url) {
-    const lbl2 = s.bandlab_url.toLowerCase().includes('bandlab') ? 'BandLab' : (s.youtube_url ? 'Ritual 2' : 'Observe Ritual');
+    const lbl2 = s.bandlab_url.toLowerCase().includes('bandlab') ? '✦ BandLab' : (s.youtube_url ? '✦ Ritual 2' : '✦ Observe Ritual');
     parts.push(`<a class="btn" style="${padStyle}" target="_blank" rel="noopener noreferrer" href="${s.bandlab_url}">${lbl2}</a>`);
   }
-  return parts.length ? parts.join(' ') : '—';
+  return parts.length ? parts.join('') : '<span class="small">No link published</span>';
 }
 
 // ==========================================
@@ -1900,7 +1976,6 @@ function renderContestants(isBackgroundRefresh = false) {
         </div>
       </div>
 
-      <!-- Discrete Recording Deadline Banner (ONLY appears when CONFIG.record_deadline is in the future) -->
       <div class="inline-record-banner" id="inlineRecordBanner">
         <div>
           <div class="inline-record-title" id="inlineRecordTitle">RECORDING DEADLINE</div>
@@ -1977,6 +2052,7 @@ function renderContestants(isBackgroundRefresh = false) {
         let badgeHtml = '';
         if (status === 'nominee') badgeHtml = `<div class="tarot-badge nominee">Shadow Zone</div>`;
         else if (status === 'forfeit') badgeHtml = `<div class="tarot-badge forfeit-pill">No Record</div>`;
+        else if (status === 'eliminated') badgeHtml = `<div class="tarot-badge eliminated-pill">Consumed</div>`;
         else if (status === 'saved_judges') badgeHtml = `<div class="tarot-badge saved_judges">Oracle's Grace</div>`;
         else if (status === 'saved_public') badgeHtml = `<div class="tarot-badge saved_public">Scale's Grace</div>`;
         else if (status === 'winner') badgeHtml = `<div class="tarot-badge winner">✦ CHOSEN</div>`;
@@ -2007,10 +2083,12 @@ function renderContestants(isBackgroundRefresh = false) {
 function renderRankings() {
   const root = document.getElementById('rankings');
   if (state.data.contestants.length === 0) { renderAuditionPortal(root); return; }
+  const visibleRounds = getVisibleRounds();
   const viewOptions = getRankingViewOptions();
   const rankingMap = getRankingMapByView(state.rankingView);
   const isPerformance = state.rankingView === 'performance_score';
-  const activeRound = state.selectedRankingsRound || state.latestRound;
+  const activeRound = visibleRounds.includes(state.selectedRankingsRound) ? state.selectedRankingsRound : state.latestRound;
+  state.selectedRankingsRound = activeRound;
   const fallbackRound = state.latestScoredRound;
   const isGlobal = state.activeTeam === 'Global';
 
@@ -2033,15 +2111,30 @@ function renderRankings() {
     eliminated: state.data.round_status.filter(r => r.round_id === activeRound && isEliminatedStatus(r.status) && teamIds.includes(r.contestant_id))
   };
 
+  const linkifyList = (arr, withForfeitNote = false) => arr.map(x =>
+    `<a class="inline-link" href="#profile/${x.contestant_id}">${getContestantName(x.contestant_id)}${withForfeitNote && x.status === 'forfeit' ? ' (No Record)' : ''}</a>`
+  ).join(', ');
+
+  const judgmentLines = [
+    nominations.nominee.length ? `<p class="small"><span style="color:var(--tarot-danger); font-weight:bold;">Shadow Zone :</span> ${linkifyList(nominations.nominee)}</p>` : '',
+    nominations.saved_judges.length ? `<p class="small"><span style="color:var(--tarot-gold); font-weight:bold;">Oracle's Grace :</span> ${linkifyList(nominations.saved_judges)}</p>` : '',
+    nominations.saved_public.length ? `<p class="small"><span style="color:var(--tarot-up); font-weight:bold;">Scale's Grace :</span> ${linkifyList(nominations.saved_public)}</p>` : '',
+    nominations.eliminated.length ? `<p class="small"><span style="color:var(--tarot-ash); font-weight:bold;">Consumed / Forfeit :</span> ${linkifyList(nominations.eliminated, true)}</p>` : ''
+  ].filter(Boolean).join('');
+
+  const effectiveFocus = state.webFocusContestant === 'auto' ? (isGlobal ? 'top12' : 'all') : state.webFocusContestant;
+
   let optionsHtml = viewOptions.map(o => `<option value="${o.value}" ${o.value === state.rankingView ? 'selected' : ''}>${o.label}</option>`).join('');
-  let roundsHtml = ROUND_ORDER.map(r => `<option value="${r}" ${r === activeRound ? 'selected' : ''}>${getRoundLabel(r)}</option>`).join('');
-  let thRoundsHtml = ROUND_ORDER.map(r => `<th>${getRoundLabel(r)}</th>`).join('');
-  let focusCandidateOptions = `<option value="all">✦ Show all initiates (${list.length})</option>` +
-    list.map(c => `<option value="${c.id}" ${state.webFocusContestant === c.id ? 'selected' : ''}>Focus: ${getContestantName(c.id)}</option>`).join('');
+  let roundsHtml = visibleRounds.map(r => `<option value="${r}" ${r === activeRound ? 'selected' : ''}>${getRoundLabel(r)}</option>`).join('');
+  let thRoundsHtml = visibleRounds.map(r => `<th>${getRoundLabel(r)}</th>`).join('');
+  let focusCandidateOptions =
+    (isGlobal ? `<option value="top12" ${effectiveFocus === 'top12' ? 'selected' : ''}>✦ Top 12 (Readable)</option>` : '') +
+    `<option value="all" ${effectiveFocus === 'all' ? 'selected' : ''}>✦ Show all initiates (${list.length})</option>` +
+    list.map(c => `<option value="${c.id}" ${effectiveFocus === c.id ? 'selected' : ''}>Focus: ${getContestantName(c.id)}</option>`).join('');
 
   let rowsHtml = list.map((c, idx) => {
     const transfers = getContestantTransfers(c);
-    let cellsHtml = ROUND_ORDER.map(r => {
+    let cellsHtml = visibleRounds.map(r => {
       const v = rankingMap[r]?.[c.id];
       const elimIndex = getFirstEliminatedRoundIndex(c.id);
       const isDeadInTable = elimIndex !== -1 && elimIndex < ROUND_ORDER.indexOf(r);
@@ -2064,8 +2157,10 @@ function renderRankings() {
     return `<tr><td>${idx + 1}</td><td><a href="#profile/${c.id}">${getContestantName(c.id)}</a></td>${cellsHtml}</tr>`;
   }).join('');
 
-  const chartHeightPx = isGlobal ? 960 : 640;
-  const maxRankScale = isGlobal ? 48 : 16;
+  const isMobile = window.innerWidth <= 768;
+  const chartList = (effectiveFocus === 'top12') ? list.slice(0, 12) : list;
+  const maxRankScale = isGlobal ? (effectiveFocus === 'top12' ? 24 : 48) : 16;
+  const chartHeightPx = isMobile ? 380 : (effectiveFocus === 'all' && isGlobal ? 760 : 500);
 
   root.innerHTML = `
     <div class="card-paper">
@@ -2074,28 +2169,24 @@ function renderRankings() {
         <select id="rankingViewSelect">${optionsHtml}</select>
         <select id="rankingsRoundSelect">${roundsHtml}</select>
       </div>
-      <p class="small" style="color:var(--tarot-gold)">Aura evolution across cycles (swipe horizontally to view all rounds).</p>
+      <p class="small" style="color:var(--tarot-gold)">Aura evolution across completed cycles (▲ / ▼ show movement vs previous cycle).</p>
       <div class="table-wrap">
         <table class="rankings-table" style="max-width: 1060px;">
-          <thead><tr><th>${isPerformance ? '#' : '#'}</th><th>Initiate</th>${thRoundsHtml}</tr></thead>
+          <thead><tr><th>#</th><th>Initiate</th>${thRoundsHtml}</tr></thead>
           <tbody>${rowsHtml}</tbody>
         </table>
       </div>
-      <h3 style="margin-top:2rem;">The Oracles' Judgment (${getRoundLabel(activeRound)})</h3>
-      <p class="small"><span style="color:var(--tarot-danger); font-weight:bold;">Shadow Zone :</span> ${nominations.nominee.map(x => getContestantName(x.contestant_id)).join(', ') || '—'}</p>
-      <p class="small"><span style="color:var(--tarot-gold); font-weight:bold;">Oracle's Grace :</span> ${nominations.saved_judges.map(x => getContestantName(x.contestant_id)).join(', ') || '—'}</p>
-      <p class="small"><span style="color:var(--tarot-gold); font-weight:bold;">Scale's Grace :</span> ${nominations.saved_public.map(x => getContestantName(x.contestant_id)).join(', ') || '—'}</p>
-      <p class="small"><span style="color:var(--tarot-ash); font-weight:bold;">Consumed / Forfeit :</span> ${nominations.eliminated.map(x => getContestantName(x.contestant_id) + (x.status === 'forfeit' ? ' (No Record)' : '')).join(', ') || '—'}</p>
+      ${judgmentLines ? `<h3 style="margin-top:2rem;">The Oracles' Judgment (${getRoundLabel(activeRound)})</h3>${judgmentLines}` : ''}
     </div>
     <div class="card-paper">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:1rem;">
         <div>
           <h3 style="border:none; padding:0; margin:0;">Web of Destiny</h3>
-          <p class="small" style="margin:4px 0 0 0;">Select an initiate to highlight their trajectory.</p>
+          <p class="small" style="margin:4px 0 0 0;">${isGlobal && effectiveFocus === 'top12' ? 'Showing Top 12 for clarity — pick an initiate or Circle to inspect.' : 'Select an initiate to highlight their trajectory.'}</p>
         </div>
         <select id="webFocusSelect">${focusCandidateOptions}</select>
       </div>
-      <div class="table-wrap"><div style="min-width: 620px; height: ${chartHeightPx}px;"><canvas id="rankingChart"></canvas></div></div>
+      <div class="table-wrap"><div style="min-width: ${isMobile ? '100%' : '560px'}; height: ${chartHeightPx}px;"><canvas id="rankingChart"></canvas></div></div>
     </div>
   `;
 
@@ -2112,31 +2203,33 @@ function renderRankings() {
     const ctx = document.getElementById('rankingChart');
     if (!ctx || typeof Chart === 'undefined') return;
     Chart.defaults.color = '#888888'; Chart.defaults.borderColor = '#2E2E2E';
-    const hasFocus = state.webFocusContestant && state.webFocusContestant !== 'all';
+    const hasSingleFocus = effectiveFocus !== 'all' && effectiveFocus !== 'top12';
+    const showLegend = !isMobile && chartList.length <= 16;
 
     rankingChartInstance = new Chart(ctx, {
       type: 'line',
       data: {
-        labels: ROUND_ORDER.map(r => getRoundLabel(r)),
-        datasets: list.map((c, idx) => {
+        labels: visibleRounds.map(r => getRoundLabel(r)),
+        datasets: chartList.map((c, idx) => {
           const elimIndex = getFirstEliminatedRoundIndex(c.id);
           const isEliminated = isEliminatedStatus(getStatus(activeRound, c.id));
-          const isFocused = !hasFocus || state.webFocusContestant === c.id;
+          const isFocused = !hasSingleFocus || effectiveFocus === c.id;
           const baseColor = colorForIndex(idx);
-          const dimAlpha = hasFocus && !isFocused ? 0.12 : (isEliminated ? 0.25 : 1);
+          const dimAlpha = hasSingleFocus && !isFocused ? 0.12 : (isEliminated ? 0.25 : 1);
           const color = dimAlpha < 1 ? baseColor.replace('hsl', 'hsla').replace(')', `, ${dimAlpha})`) : baseColor;
           return {
             contestantId: c.id,
             label: getContestantName(c.id),
-            data: ROUND_ORDER.map((r, rIdx) => {
+            data: visibleRounds.map((r) => {
+              const rIdx = ROUND_ORDER.indexOf(r);
               if (elimIndex !== -1 && rIdx > elimIndex) return null;
               const v = rankingMap[r]?.[c.id];
               return Number.isFinite(v) ? v : null;
             }),
             borderColor: color, backgroundColor: color,
-            borderWidth: (hasFocus && isFocused) ? 4.5 : (isEliminated || !isFocused ? 1.2 : 3),
+            borderWidth: (hasSingleFocus && isFocused) ? 4.5 : (isEliminated || !isFocused ? 1.2 : 3),
             borderDash: isEliminated ? [5, 5] : [],
-            pointRadius: (hasFocus && isFocused) ? 6 : (!isFocused || isEliminated ? 2 : 4.5),
+            pointRadius: (hasSingleFocus && isFocused) ? 6 : (!isFocused || isEliminated ? 2 : 4.5),
             tension: 0.25, spanGaps: true
           };
         })
@@ -2145,12 +2238,12 @@ function renderRankings() {
         responsive: true, maintainAspectRatio: false,
         plugins: {
           legend: {
-            display: true, position: 'bottom',
-            labels: { color: '#F0EDE5', boxWidth: 12, padding: 14, usePointStyle: true },
+            display: showLegend, position: 'bottom',
+            labels: { color: '#F0EDE5', boxWidth: 12, padding: 12, usePointStyle: true },
             onClick: (e, legendItem, legend) => {
               const clickedDataset = legend.chart.data.datasets[legendItem.datasetIndex];
               if (clickedDataset && clickedDataset.contestantId) {
-                state.webFocusContestant = (state.webFocusContestant === clickedDataset.contestantId) ? 'all' : clickedDataset.contestantId;
+                state.webFocusContestant = (effectiveFocus === clickedDataset.contestantId) ? 'auto' : clickedDataset.contestantId;
                 renderRankings();
               }
             }
@@ -2162,7 +2255,7 @@ function renderRankings() {
             reverse: !isPerformance,
             min: isPerformance ? undefined : 1,
             max: isPerformance ? undefined : maxRankScale,
-            ticks: { color: '#AAA', stepSize: isPerformance ? undefined : 1, autoSkip: false }
+            ticks: { color: '#AAA', stepSize: isPerformance ? undefined : (maxRankScale > 20 ? 4 : 1) }
           }
         }
       }
@@ -2175,6 +2268,7 @@ function renderProfile(contestantId) {
   const root = document.getElementById('profile');
   if (!c) { root.innerHTML = `<div class="card-paper"><p>Card lost in limbo.</p></div>`; return; }
 
+  const visibleRounds = getVisibleRounds();
   const isGlobalView = state.activeTeam === 'Global';
   const official = getOfficialRankingByRound(isGlobalView);
   const judgesByName = Object.fromEntries(JUDGE_NAMES.map(j => [j, getJudgeRankingByRound(j)]));
@@ -2202,7 +2296,7 @@ function renderProfile(contestantId) {
     c.instagram ? `Insta : <a href="${c.instagram.startsWith('http') ? c.instagram : 'https://instagram.com/' + c.instagram.replace('@', '')}" target="_blank" rel="noopener noreferrer" style="color:var(--tarot-gold)">${c.instagram}</a>` : ''
   ].filter(Boolean).join(' · ');
 
-  let roundsRowsHtml = ROUND_ORDER.map(r => {
+  let roundsRowsHtml = visibleRounds.map(r => {
     let st = getStatus(r, c.id);
     const elimRound = getFirstEliminatedRoundIndex(c.id);
     if (!st && elimRound !== -1 && elimRound <= ROUND_ORDER.indexOf(r)) st = 'eliminated';
@@ -2231,12 +2325,19 @@ function renderProfile(contestantId) {
     return `<tr><td><strong>${getRoundLabel(r)}</strong>${trBadge}</td><td>${rkVal ?? '—'}${deltaHtml}</td>${jCellsHtml}<td>${vocalStr}</td><td><strong style="color:var(--tarot-gold)">${pScoreStr}</strong></td><td><span class="pill ${statusClass(st)}">${statusLabel(st)}</span></td></tr>`;
   }).join('');
 
-  let perfsRowsHtml = submissions.length > 0 ? submissions.map(s => `
-    <tr>
-      <td><strong>${getRoundLabel(s.round_id) || s.round_id}</strong></td>
-      <td>${s.song_title || 'Pending'}${s.group_song ? `<br><span style="color:var(--muted); font-size:0.85em">${s.group_song}</span>` : ''}</td>
-      <td>${buildPerformanceLinksHtml(s, false)}</td>
-    </tr>`).join('') : `<tr><td colspan="3">No visions recorded.</td></tr>`;
+  // Stacked Ritual cards so buttons are ALWAYS visible on mobile (no right-side clipping!)
+  const ritualsHtml = submissions.length > 0
+    ? `<div class="rituals-list">${submissions.map(s => `
+        <div class="ritual-card">
+          <div class="ritual-card-head">
+            <span class="ritual-cycle-tag">✦ ${getRoundLabel(s.round_id) || s.round_id}</span>
+          </div>
+          <div class="ritual-song-title">${s.song_title || 'Pending'}</div>
+          ${s.group_song ? `<div class="ritual-song-sub">+ ${s.group_song}</div>` : ''}
+          <div class="ritual-actions">${buildPerformanceLinksHtml(s)}</div>
+        </div>
+      `).join('')}</div>`
+    : `<p class="small">No visions recorded yet.</p>`;
 
   const dynamicRankLabel = isGlobalView ? 'Global (/48)' : 'Circle (/16)';
   const latestSt = getStatus(state.latestRound, c.id) || getStatus(state.latestScoredRound, c.id);
@@ -2284,20 +2385,15 @@ function renderProfile(contestantId) {
           ${transferHistoryHtml}
           ${meta ? `<p class="small" style="font-size:0.9rem; color:var(--tarot-gold); margin-top:0.2rem;">${meta}</p>` : ''}
           <h3 style="margin-top:1.4rem;">Book of Cycles</h3>
-          <p class="small" style="margin-top:0; margin-bottom:0.8rem;">Pre-Rank: 4 Oracles (/10 each = /40) · Round 1+: Vocal (/100) + Bonus + 4 Oracles Ranking</p>
+          <p class="small" style="margin-top:0; margin-bottom:0.8rem;">Pre-Rank: 4 Oracles (/10 = /40) · Round 1+: Vocal (/100) + Bonus + 4 Global Judge Ranks</p>
           <div class="table-wrap">
-            <table>
+            <table class="cycles-table">
               <thead><tr><th>Cycle</th><th>${dynamicRankLabel}</th>${JUDGE_NAMES.map(j => `<th>${j}</th>`).join('')}<th>Vocal &amp; Bonus</th><th>Total Power</th><th>Destiny</th></tr></thead>
               <tbody>${roundsRowsHtml}</tbody>
             </table>
           </div>
           <h3 style="margin-top:1.6rem;">Rituals (Performances)</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Cycle</th><th>Work</th><th>Visions</th></tr></thead>
-              <tbody>${perfsRowsHtml}</tbody>
-            </table>
-          </div>
+          ${ritualsHtml}
         </div>
       </div>
     </div>
@@ -2313,8 +2409,11 @@ function renderProfile(contestantId) {
     </div>
   `;
 
-  const maxActive = getActiveCountForRound(r, getContestantTeamForRound(c, r));
-  const rankToPct = (rk) => Number.isFinite(rk) && rk >= 1 ? Math.round(Math.max(15, ((maxActive - rk + 1) / maxActive) * 100)) : 0;
+  // Radar uses global round total (e.g. 48 in R1) so ranks 1-45 map accurately from 100% down to ~8%
+  const globalTotalForRadar = getGlobalCountForRound(r);
+  const rankToPct = (rk) => Number.isFinite(rk) && rk >= 1
+    ? Math.round(Math.max(5, ((globalTotalForRadar - rk + 1) / globalTotalForRadar) * 100))
+    : 0;
 
   try {
     if (radarChartInstance) radarChartInstance.destroy();
@@ -2350,10 +2449,13 @@ function renderProfile(contestantId) {
       profileChartInstance = new Chart(ctx2, {
         type: 'line',
         data: {
-          labels: ROUND_ORDER.map(rd => getRoundLabel(rd)),
+          labels: visibleRounds.map(rd => getRoundLabel(rd)),
           datasets: [{
             label: `${getContestantName(c.id)} — ${fluctuationScopeLabel}`,
-            data: ROUND_ORDER.map((rd, rIdx) => (elimIndex !== -1 && rIdx > elimIndex) ? null : (Number.isFinite(official[rd]?.[c.id]) ? official[rd][c.id] : null)),
+            data: visibleRounds.map((rd) => {
+              const rIdx = ROUND_ORDER.indexOf(rd);
+              return (elimIndex !== -1 && rIdx > elimIndex) ? null : (Number.isFinite(official[rd]?.[c.id]) ? official[rd][c.id] : null);
+            }),
             borderColor: '#E2B961', backgroundColor: 'rgba(226, 185, 97, 0.14)', borderWidth: 3, pointRadius: 5, tension: 0.25, spanGaps: true
           }]
         },
@@ -2374,49 +2476,61 @@ function renderVotes() {
   const root = document.getElementById('votes');
   if (state.data.contestants.length === 0) { renderAuditionPortal(root); return; }
 
-  const validVoteRounds = ROUND_ORDER.filter(r => r !== 'PRERANK');
+  const visibleVoteRounds = getVisibleRounds().filter(r => r !== 'PRERANK');
+  const validVoteRounds = visibleVoteRounds.length ? visibleVoteRounds : ['ROUND_1'];
   const roundsWithVotes = validVoteRounds.filter(r => state.data.votes_live.some(v => v.round_id === r));
   let selected = canonicalRoundId(state.votesRound);
   if (!validVoteRounds.includes(selected)) {
-    selected = roundsWithVotes[roundsWithVotes.length - 1] || (state.latestRound === 'PRERANK' ? 'ROUND_1' : state.latestRound);
+    selected = roundsWithVotes[roundsWithVotes.length - 1] || validVoteRounds[validVoteRounds.length - 1];
   }
   state.votesRound = selected;
 
   const isGlobal = state.activeTeam === 'Global';
   const baseRule = ROUND_RULES[state.votesRound] || ROUND_RULES.ROUND_1;
   const multiplier = (isGlobal && state.votesRound !== 'FINAL') ? 3 : 1;
-  const displayQuotas = {
-    shadow: baseRule.shadow * multiplier,
-    oracleSave: baseRule.oracleSave * multiplier,
-    publicSave: baseRule.publicSave * multiplier,
-    elim: baseRule.elim * multiplier
-  };
 
   let circleScopeTitle = "Global (All 3 Circles)";
   if (state.activeTeam === 'Soleil') circleScopeTitle = "✹ Circle of the Sun";
   else if (state.activeTeam === 'Lune') circleScopeTitle = "☾ Circle of the Moon";
   else if (state.activeTeam === 'Etoile') circleScopeTitle = "✦ Circle of the Star";
 
+  const activeTeamIds = sortedContestants(state.votesRound).map(c => c.id);
   const nominees = state.data.round_status.filter(r => r.round_id === state.votesRound && r.status === 'nominee').map(r => r.contestant_id);
   const votedCandidates = state.data.votes_live.filter(v => v.round_id === state.votesRound).map(v => v.contestant_id);
-  const activeTeamIds = sortedContestants(state.votesRound).map(c => c.id);
   const targets = [...new Set([...nominees, ...votedCandidates])].filter(id => activeTeamIds.includes(id));
+
+  const forfeitsInScope = state.data.round_status.filter(r =>
+    r.round_id === state.votesRound && r.status === 'forfeit' && activeTeamIds.includes(r.contestant_id)
+  ).length;
 
   const rows = targets.map(id => {
     const cObj = state.data.contestants.find(x => x.id === id);
     const record = state.data.votes_live.find(v => v.round_id === state.votesRound && v.contestant_id === id);
     const cTeam = getContestantTeamForRound(cObj, state.votesRound);
+    const officialStatus = getStatus(state.votesRound, id);
     const teamBadge = (isGlobal && cObj) ? `<span class="chip" style="margin-left:6px; font-size:0.62rem;">${teamClassToShortLabel(cTeam)}</span>` : "";
-    return { id, name: getContestantName(id), teamClass: cTeam, teamBadge, votes: Number(record?.votes_count || 0) };
+    return { id, name: getContestantName(id), teamClass: cTeam, teamBadge, officialStatus, votes: Number(record?.votes_count || 0) };
   }).sort((a, b) => b.votes - a.votes);
 
-  const savedByScaleIds = new Set();
-  if (isGlobal && state.votesRound !== 'FINAL') {
-    ['theme-sun', 'theme-moon', 'theme-star'].forEach(tc => {
-      rows.filter(r => r.teamClass === tc).slice(0, baseRule.publicSave).forEach(r => savedByScaleIds.add(r.id));
-    });
-  } else {
-    rows.slice(0, displayQuotas.publicSave).forEach(r => savedByScaleIds.add(r.id));
+  const hasFinalizedVerdicts = rows.some(r => ['saved_judges', 'saved_public', 'eliminated', 'winner'].includes(r.officialStatus));
+
+  const displayQuotas = {
+    shadow: rows.length > 0 ? rows.length : Math.max(0, baseRule.shadow * multiplier - forfeitsInScope),
+    oracleSave: baseRule.oracleSave * multiplier,
+    publicSave: baseRule.publicSave * multiplier,
+    elim: Math.max(0, baseRule.elim * multiplier - forfeitsInScope)
+  };
+
+  // Projected Scale's Grace (ONLY used while votes are live and verdicts aren't finalized yet)
+  const projectedScaleIds = new Set();
+  if (!hasFinalizedVerdicts) {
+    if (isGlobal && state.votesRound !== 'FINAL') {
+      ['theme-sun', 'theme-moon', 'theme-star'].forEach(tc => {
+        rows.filter(r => r.teamClass === tc).slice(0, baseRule.publicSave).forEach(r => projectedScaleIds.add(r.id));
+      });
+    } else {
+      rows.slice(0, displayQuotas.publicSave).forEach(r => projectedScaleIds.add(r.id));
+    }
   }
 
   const totalVotes = rows.reduce((sum, r) => sum + r.votes, 0);
@@ -2424,9 +2538,10 @@ function renderVotes() {
 
   const activeFormUrl = (state.liveConfig.vote_form_url && state.liveConfig.vote_form_url.trim()) || CONFIG.VOTE_FORM_URL;
   const showLiveBars = state.liveConfig.show_live_votes !== false;
+  const voteClosed = isVotingCurrentlyClosed() || hasFinalizedVerdicts;
 
   let votesBlockHtml = '';
-  if (!showLiveBars) {
+  if (!showLiveBars && !hasFinalizedVerdicts) {
     const alphaRows = [...rows].sort((a, b) => a.name.localeCompare(b.name));
     votesBlockHtml = `
       <div class="veiled-votes-box">
@@ -2443,17 +2558,40 @@ function renderVotes() {
       </div>
     `;
   } else if (rows.length) {
-    votesBlockHtml = `<div style="margin-top:1.35rem;">` + rows.map((r, idx) => {
+    votesBlockHtml = `<div style="margin-top:1.25rem;">` + rows.map((r, idx) => {
       const pct = totalVotes > 0 ? (r.votes / totalVotes) * 100 : 0;
       const barPct = maxVotes > 0 ? (r.votes / maxVotes) * 100 : 0;
-      const inPublicSaveZone = savedByScaleIds.has(r.id);
+
+      let statusPillHtml = '';
+      let rowHighlightStyle = '';
+      let rowExtraClass = '';
+
+      if (hasFinalizedVerdicts) {
+        if (r.officialStatus === 'saved_judges') {
+          statusPillHtml = `<span class="pill saved_judges" style="margin-left:6px; font-size:0.58rem;">Oracle's Grace</span>`;
+          rowHighlightStyle = 'border-color:rgba(226,185,97,0.55);';
+        } else if (r.officialStatus === 'saved_public') {
+          statusPillHtml = `<span class="pill saved_public" style="margin-left:6px; font-size:0.58rem;">Scale's Grace</span>`;
+          rowHighlightStyle = 'border-color:rgba(110,231,183,0.55);';
+        } else if (r.officialStatus === 'winner') {
+          statusPillHtml = `<span class="pill winner" style="margin-left:6px; font-size:0.58rem;">✦ CHOSEN</span>`;
+          rowHighlightStyle = 'border-color:var(--tarot-gold);';
+        } else if (isEliminatedStatus(r.officialStatus)) {
+          statusPillHtml = `<span class="pill eliminated-pill" style="margin-left:6px; font-size:0.58rem;">Consumed</span>`;
+          rowExtraClass = 'vote-eliminated';
+        }
+      } else if (projectedScaleIds.has(r.id)) {
+        statusPillHtml = `<span class="pill saved_public" style="margin-left:6px; font-size:0.58rem;">Scale's Grace</span>`;
+        rowHighlightStyle = 'border-color:var(--tarot-gold);';
+      }
+
       return `
-        <div class="vote-row" style="${inPublicSaveZone ? 'border-color:var(--tarot-gold);' : ''}">
+        <div class="vote-row ${rowExtraClass}" style="${rowHighlightStyle}">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
             <div>
-              <strong style="font-family:'Cinzel', serif; font-size:1.05rem; color:var(--tarot-gold)">#${idx + 1} ${r.name}</strong>
+              <a class="vote-name-link" href="#profile/${r.id}">#${idx + 1} ${r.name}</a>
               ${r.teamBadge}
-              ${inPublicSaveZone ? `<span class="pill saved_public" style="margin-left:6px; font-size:0.58rem;">Scale's Grace</span>` : ''}
+              ${statusPillHtml}
             </div>
             <div style="font-weight:600; font-size:0.86rem;">${r.votes} votes (${pct.toFixed(1)}%)</div>
           </div>
@@ -2463,6 +2601,10 @@ function renderVotes() {
   } else {
     votesBlockHtml = `<p class="small" style="text-align:center; margin:1.4rem 0;">Silence reigns on the Scale for ${circleScopeTitle} during ${getRoundLabel(state.votesRound)}.</p>`;
   }
+
+  const elimCardLabel = forfeitsInScope > 0
+    ? `Consumed (+${forfeitsInScope} DNR)`
+    : `Consumed Cards`;
 
   const scaleHtml = `
     <div class="scale-showcase">
@@ -2484,12 +2626,19 @@ function renderVotes() {
         <div class="quota-card shadow-quota"><strong>${displayQuotas.shadow}</strong><span class="small">In Shadow Zone</span></div>
         <div class="quota-card"><strong>${displayQuotas.oracleSave}</strong><span class="small">Saved by Oracle${multiplier > 1 ? 's' : ''}</span></div>
         <div class="quota-card"><strong>${displayQuotas.publicSave}</strong><span class="small">Saved by Public</span></div>
-        <div class="quota-card"><strong>${displayQuotas.elim}</strong><span class="small">Consumed Cards</span></div>
+        <div class="quota-card"><strong>${displayQuotas.elim}</strong><span class="small">${elimCardLabel}</span></div>
       </div>
     </div>
   `;
 
   const roundsOptionsHtml = validVoteRounds.map(r => `<option value="${r}" ${r === state.votesRound ? 'selected' : ''}>${getRoundLabel(r)}</option>`).join('');
+  const voteActionBtnHtml = voteClosed
+    ? `<span class="btn btn-disabled" style="flex:1;">✧ Voting Closed</span>`
+    : (activeFormUrl ? `<a class="btn btn-primary" style="flex:1;" target="_blank" rel="noopener noreferrer" href="${activeFormUrl}">✦ Tip the Scale</a>` : '');
+
+  const footerMetaParts = [];
+  if (showLiveBars || hasFinalizedVerdicts) footerMetaParts.push(`Total votes (${circleScopeTitle}): ${totalVotes}`);
+  if (!voteClosed) footerMetaParts.push(`Last vision: ${new Date().toLocaleTimeString('en-US')}`);
 
   root.innerHTML = `
     <div class="card-paper">
@@ -2500,7 +2649,7 @@ function renderVotes() {
         </div>
         <div class="filters" style="margin:0; width:100%; max-width:420px;">
           <select id="votesRoundSelect">${roundsOptionsHtml}</select>
-          ${activeFormUrl ? `<a class="btn btn-primary" style="flex:1;" target="_blank" rel="noopener noreferrer" href="${activeFormUrl}">✦ Tip the Scale</a>` : ''}
+          ${voteActionBtnHtml}
         </div>
       </div>
 
@@ -2515,9 +2664,7 @@ function renderVotes() {
       ${votesBlockHtml}
       ${scaleHtml}
 
-      <p class="small" style="margin-top:1.2rem; color:var(--tarot-gold)">
-        ${showLiveBars ? `Total votes (${circleScopeTitle}): ${totalVotes} · ` : ''}Last vision: ${new Date().toLocaleTimeString('en-US')}
-      </p>
+      ${footerMetaParts.length ? `<p class="small" style="margin-top:1.1rem; color:var(--tarot-gold)">${footerMetaParts.join(' · ')}</p>` : ''}
     </div>
   `;
 
@@ -2581,11 +2728,11 @@ function renderGrimoire() {
           </thead>
           <tbody>
             <tr><td><strong style="color:var(--tarot-gold)">Pre-Rank</strong></td><td>Audition Score (/40) — Each of the 4 Oracles scores /10</td><td>Selection of the 48 Initiates split into 3 Circles of 16 (Sun, Moon, Star)</td></tr>
-            <tr><td><strong>Round 1 (16 per Circle)</strong></td><td>Vocal (/100) + 4 Oracles Rank + <strong>Theme Song Bonus (+15 pts max)</strong></td><td>8 Safe • 8 in Shadow Zone (3 saved by Leader, 2 by Public, 3 eliminated)</td></tr>
-            <tr><td><strong>Round 2 — Concept Round (13)</strong></td><td>Vocal (/100) + 4 Oracles Rank • 4 Exclusive Songs / Circle</td><td>6 Safe • 7 in Shadow Zone (3 saved by Leader, 1 by Public, 3 eliminated)</td></tr>
-            <tr><td><strong>Round 3 (10 per Circle)</strong></td><td>Vocal (/100) + 4 Oracles Rank</td><td>4 Safe • 6 in Shadow Zone (2 saved by Leader, 1 by Public, 3 eliminated)</td></tr>
-            <tr><td><strong>Round 4 (7 per Circle)</strong></td><td>Vocal (/100) + 4 Oracles Rank</td><td>1 Safe • 6 in Shadow Zone (2 saved by Leader, 1 by Public, 3 eliminated)</td></tr>
-            <tr><td><strong style="color:var(--tarot-gold)">Finale</strong></td><td>Vocal (/100) + 4 Oracles Rank + Final Scale</td><td>The 12 survivors (4 per Circle) merge: 5 Winners join KÆOS</td></tr>
+            <tr><td><strong>Round 1 (16 per Circle)</strong></td><td>Vocal (/100) + 4 Global Judge Ranks (1st = 48 pts) + <strong>Theme Song Bonus (+15 max)</strong></td><td>8 Safe • 8 in Shadow Zone (3 saved by Leader, 2 by Public, 3 eliminated)</td></tr>
+            <tr><td><strong>Round 2 — Concept Round (13)</strong></td><td>Vocal (/100) + 4 Global Judge Ranks (1st = 39 pts) • 4 Exclusive Songs / Circle</td><td>6 Safe • 7 in Shadow Zone (3 saved by Leader, 1 by Public, 3 eliminated)</td></tr>
+            <tr><td><strong>Round 3 (10 per Circle)</strong></td><td>Vocal (/100) + 4 Global Judge Ranks (1st = 30 pts)</td><td>4 Safe • 6 in Shadow Zone (2 saved by Leader, 1 by Public, 3 eliminated)</td></tr>
+            <tr><td><strong>Round 4 (7 per Circle)</strong></td><td>Vocal (/100) + 4 Global Judge Ranks (1st = 21 pts)</td><td>1 Safe • 6 in Shadow Zone (2 saved by Leader, 1 by Public, 3 eliminated)</td></tr>
+            <tr><td><strong style="color:var(--tarot-gold)">Finale</strong></td><td>Vocal (/100) + 4 Global Judge Ranks (1st = 12 pts) + Final Scale</td><td>The 12 survivors (4 per Circle) merge: 5 Winners join KÆOS</td></tr>
           </tbody>
         </table>
       </div>
