@@ -3,273 +3,177 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Star KCA Academy — Season 3 : KÆOS PROJECT</title>
-  <meta name="description" content="Official portal of Star KCA Academy — Season 3: KÆOS PROJECT. 48 Initiates, 3 Celestial Circles, 6 Rounds of Destiny." />
-  <meta name="theme-color" content="#08080A" />
+  <title>KÆOS PROJECT — Star KCA Academy • Season 3</title>
+  <meta name="description" content="Official portal of Star KCA Academy — Season 3: KÆOS PROJECT. 48 Initiates, 3 Celestial Circles." />
+  <meta name="theme-color" content="#070709" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./site.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
 </head>
-<body>
+<body data-circle-theme="Global">
   <canvas id="celestial-sparks" aria-hidden="true"></canvas>
+  <div class="astrolabe-bg" aria-hidden="true"></div>
   <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
 
   <!-- ======================================================================
-       LANDING HERO — 4 CARTES TAROT 3D (DA Tarot Authentique • 100 % Or KÆOS)
+       LANDING HERO — ÉVENTAIL TAROT 3 CERCLES + STATUT LIVE + ACCESS GLOBAL
        ====================================================================== -->
   <section id="landing-menu" class="landing-menu active">
     <div class="landing-inner">
-      <div class="landing-kicker">✹   ☾   ✦   STAR KCA ACADEMY • SEASON 3   ✦   ☾   ✹</div>
+      <div class="landing-eyebrow">STAR KCA ACADEMY • SEASON 03</div>
       <h1 class="landing-title">KÆOS PROJECT</h1>
-      <p class="landing-sub">Choose your Circle • Step into the Sanctuary of Destiny</p>
-      <div class="landing-hint">✦ Tap a Tarot Card to Enter the Academy ✦</div>
+      <p class="landing-sub">The Tarot Vocal Survival Show</p>
 
-      <div class="cards-layout" id="landingCards">
-        <!-- I. THE SUN (NEITSU) -->
-        <button class="tarot-hero-card theme-sun" data-enter-circle="Soleil" type="button">
-          <div class="tarot-card-inner">
-            <div class="tarot-face tarot-front">
-              <div class="tarot-front-inner">
-                <div class="tarot-roman">I</div>
-                <div class="tarot-emblem-box">
-                  <svg viewBox="0 0 120 120" class="tarot-emblem-svg" aria-hidden="true">
-                    <g fill="currentColor">
-                      <polygon points="60,4 64,28 56,28"/><polygon points="60,116 64,92 56,92"/>
-                      <polygon points="4,60 28,56 28,64"/><polygon points="116,60 92,56 92,64"/>
-                      <polygon points="20,20 39,34 34,39"/><polygon points="100,100 81,86 86,81"/>
-                      <polygon points="100,20 86,39 81,34"/><polygon points="20,100 34,81 39,86"/>
-                      <polygon points="39,10 48,30 42,32"/><polygon points="81,110 72,90 78,88"/>
-                      <polygon points="81,10 78,32 72,30"/><polygon points="39,110 42,88 48,90"/>
-                      <polygon points="10,39 32,42 30,48"/><polygon points="110,81 88,78 90,72"/>
-                      <polygon points="110,39 90,48 88,42"/><polygon points="10,81 30,72 32,78"/>
-                    </g>
-                    <circle cx="60" cy="60" r="24" fill="currentColor"/>
-                    <circle cx="60" cy="60" r="18" fill="#141210"/>
-                    <circle cx="60" cy="60" r="14" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <polygon points="60,51 62.5,57.5 69,60 62.5,62.5 60,69 57.5,62.5 51,60 57.5,57.5" fill="currentColor"/>
-                  </svg>
-                </div>
-                <div class="tarot-card-name">THE SUN</div>
-                <div class="tarot-tap-pill">✦ Tap to Enter ✦</div>
-              </div>
-            </div>
-            <div class="tarot-face tarot-back">
-              <div class="tarot-inner-border">
-                <span class="t-corner tl"></span><span class="t-corner tr"></span><span class="t-corner bl"></span><span class="t-corner br"></span>
-                <span class="tarot-top-glyph">✹</span>
-                <div class="tarot-back-header">
-                  <div class="tarot-back-leader-name">NEITSU</div>
-                  <div class="tarot-back-role">ORACLE OF THE SUN</div>
-                </div>
-                <div class="tarot-hero-media">
-                  <img class="leader-photo" src="./neitsu.png" data-leader="neitsu" alt="Neitsu" onerror="window.__kaeosLeaderFallback(this)" />
-                  <div class="leader-fallback-emblem" aria-hidden="true">
-                    <svg viewBox="0 0 120 120" class="back-emblem-svg">
-                      <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.55"/>
-                      <g fill="currentColor">
-                        <polygon points="60,10 63.5,31 56.5,31"/><polygon points="60,110 63.5,89 56.5,89"/>
-                        <polygon points="10,60 31,56.5 31,63.5"/><polygon points="110,60 89,56.5 89,63.5"/>
-                        <polygon points="24,24 41,37 37,41"/><polygon points="96,96 79,83 83,79"/>
-                        <polygon points="96,24 83,41 79,37"/><polygon points="24,96 37,79 41,83"/>
-                      </g>
-                      <circle cx="60" cy="60" r="22" fill="currentColor"/>
-                      <circle cx="60" cy="60" r="16" fill="#141210"/>
-                      <polygon points="60,51 62.5,57.5 69,60 62.5,62.5 60,69 57.5,62.5 51,60 57.5,57.5" fill="currentColor"/>
-                    </svg>
-                  </div>
-                </div>
-                <div class="tarot-back-divider"></div>
-                <span class="tarot-enter-pill">✦ Enter Circle I ✹</span>
-                <div class="tarot-back-foot">✹  THE SUN  ✹</div>
-              </div>
+      <!-- Éventail 3 cartes des Cercles (respiration douce + soulèvement au survol) -->
+      <div class="tarot-fan" id="landingFan" role="group" aria-label="Choose a Circle">
+        <!-- I. THE SUN -->
+        <button class="fan-card fan-left" data-enter-circle="Soleil" type="button">
+          <div class="fan-card-frame">
+            <span class="fc-roman">I</span>
+            <svg viewBox="0 0 120 120" class="fc-svg" aria-hidden="true">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55"/>
+              <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <line x1="60" y1="10" x2="60" y2="30"/><line x1="60" y1="90" x2="60" y2="110"/>
+                <line x1="10" y1="60" x2="30" y2="60"/><line x1="90" y1="60" x2="110" y2="60"/>
+                <line x1="25" y1="25" x2="39" y2="39"/><line x1="81" y1="81" x2="95" y2="95"/>
+                <line x1="95" y1="25" x2="81" y2="39"/><line x1="39" y1="81" x2="25" y2="95"/>
+                <line x1="41" y1="14" x2="48" y2="31"/><line x1="72" y1="89" x2="79" y2="106"/>
+                <line x1="79" y1="14" x2="72" y2="31"/><line x1="48" y1="89" x2="41" y2="106"/>
+                <line x1="14" y1="41" x2="31" y2="48"/><line x1="89" y1="72" x2="106" y2="79"/>
+                <line x1="106" y1="41" x2="89" y2="48"/><line x1="31" y1="72" x2="14" y2="79"/>
+              </g>
+              <circle cx="60" cy="60" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="60" cy="60" r="14" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.65"/>
+              <polygon points="60,51 62.2,57.8 69,60 62.2,62.2 60,69 57.8,62.2 51,60 57.8,57.8" fill="currentColor"/>
+            </svg>
+            <div class="fc-footer">
+              <span class="fc-name">THE SUN</span>
+              <span class="fc-oracle">NEITSU <span class="fc-count" data-circle-count="Soleil"></span></span>
             </div>
           </div>
         </button>
 
-        <!-- II. THE MOON (KAINA) -->
-        <button class="tarot-hero-card theme-moon" data-enter-circle="Lune" type="button">
-          <div class="tarot-card-inner">
-            <div class="tarot-face tarot-front">
-              <div class="tarot-front-inner">
-                <div class="tarot-roman">II</div>
-                <div class="tarot-emblem-box">
-                  <svg viewBox="0 0 120 120" class="tarot-emblem-svg" aria-hidden="true">
-                    <path d="M 77 27.1 A 38 38 0 1 0 77 92.9 A 33.3 33.3 0 0 1 77 27.1 Z" fill="currentColor"/>
-                    <polygon points="78,51 80.5,57.5 87,60 80.5,62.5 78,69 75.5,62.5 69,60 75.5,57.5" fill="currentColor"/>
-                    <polygon points="92,35 93.6,39.4 98,41 93.6,42.6 92,47 90.4,42.6 86,41 90.4,39.4" fill="currentColor"/>
-                    <polygon points="90,75 91.5,79 95.5,80.5 91.5,82 90,86 88.5,82 84.5,80.5 88.5,79" fill="currentColor"/>
-                  </svg>
-                </div>
-                <div class="tarot-card-name">THE MOON</div>
-                <div class="tarot-tap-pill">✦ Tap to Enter ✦</div>
-              </div>
-            </div>
-            <div class="tarot-face tarot-back">
-              <div class="tarot-inner-border">
-                <span class="t-corner tl"></span><span class="t-corner tr"></span><span class="t-corner bl"></span><span class="t-corner br"></span>
-                <span class="tarot-top-glyph">☾</span>
-                <div class="tarot-back-header">
-                  <div class="tarot-back-leader-name">KAINA</div>
-                  <div class="tarot-back-role">ORACLE OF THE MOON</div>
-                </div>
-                <div class="tarot-hero-media">
-                  <img class="leader-photo" src="./kaina.png" data-leader="kaina" alt="Kaina" onerror="window.__kaeosLeaderFallback(this)" />
-                  <div class="leader-fallback-emblem" aria-hidden="true">
-                    <svg viewBox="0 0 120 120" class="back-emblem-svg">
-                      <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.55"/>
-                      <path d="M 77 27.1 A 38 38 0 1 0 77 92.9 A 33.3 33.3 0 0 1 77 27.1 Z" fill="currentColor"/>
-                      <polygon points="78,51 80.5,57.5 87,60 80.5,62.5 78,69 75.5,62.5 69,60 75.5,57.5" fill="currentColor"/>
-                      <polygon points="92,35 93.6,39.4 98,41 93.6,42.6 92,47 90.4,42.6 86,41 90.4,39.4" fill="currentColor"/>
-                      <polygon points="90,75 91.5,79 95.5,80.5 91.5,82 90,86 88.5,82 84.5,80.5 88.5,79" fill="currentColor"/>
-                    </svg>
-                  </div>
-                </div>
-                <div class="tarot-back-divider"></div>
-                <span class="tarot-enter-pill">✦ Enter Circle II ☾</span>
-                <div class="tarot-back-foot">☽  THE MOON  ☾</div>
-              </div>
+        <!-- II. THE MOON -->
+        <button class="fan-card fan-center" data-enter-circle="Lune" type="button">
+          <div class="fan-card-frame">
+            <span class="fc-roman">II</span>
+            <svg viewBox="0 0 120 120" class="fc-svg" aria-hidden="true">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55"/>
+              <path d="M 76 28.5 A 35 35 0 1 0 76 91.5 A 30.5 30.5 0 0 1 76 28.5 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M 73 33.5 A 29 29 0 1 0 73 86.5 A 26.5 26.5 0 0 1 73 33.5 Z" fill="currentColor" opacity="0.16"/>
+              <polygon points="78,51 80.2,57.8 87,60 80.2,62.2 78,69 75.8,62.2 69,60 75.8,57.8" fill="currentColor"/>
+              <polygon points="90,37 91.4,40.6 95,42 91.4,43.4 90,47 88.6,43.4 85,42 88.6,40.6" fill="currentColor" opacity="0.8"/>
+              <circle cx="88" cy="79" r="1.6" fill="currentColor" opacity="0.7"/>
+            </svg>
+            <div class="fc-footer">
+              <span class="fc-name">THE MOON</span>
+              <span class="fc-oracle">KAINA <span class="fc-count" data-circle-count="Lune"></span></span>
             </div>
           </div>
         </button>
 
-        <!-- III. THE STAR (AYA) -->
-        <button class="tarot-hero-card theme-star" data-enter-circle="Etoile" type="button">
-          <div class="tarot-card-inner">
-            <div class="tarot-face tarot-front">
-              <div class="tarot-front-inner">
-                <div class="tarot-roman">III</div>
-                <div class="tarot-emblem-box">
-                  <svg viewBox="0 0 120 120" class="tarot-emblem-svg" aria-hidden="true">
-                    <polygon points="60,8 69,48 112,60 69,72 60,112 51,72 8,60 51,48" fill="currentColor"/>
-                    <polygon points="60,26 67,52 94,60 67,68 60,94 53,68 26,60 53,52" fill="currentColor" opacity="0.85" transform="rotate(45 60 60)"/>
-                    <circle cx="60" cy="60" r="13" fill="#141210" stroke="currentColor" stroke-width="2.2"/>
-                    <polygon points="60,52 62.2,57.8 68,60 62.2,62.2 60,68 57.8,62.2 52,60 57.8,57.8" fill="currentColor"/>
-                  </svg>
-                </div>
-                <div class="tarot-card-name">THE STAR</div>
-                <div class="tarot-tap-pill">✦ Tap to Enter ✦</div>
-              </div>
-            </div>
-            <div class="tarot-face tarot-back">
-              <div class="tarot-inner-border">
-                <span class="t-corner tl"></span><span class="t-corner tr"></span><span class="t-corner bl"></span><span class="t-corner br"></span>
-                <span class="tarot-top-glyph">✦</span>
-                <div class="tarot-back-header">
-                  <div class="tarot-back-leader-name">AYA</div>
-                  <div class="tarot-back-role">ORACLE OF THE STAR</div>
-                </div>
-                <div class="tarot-hero-media">
-                  <img class="leader-photo" src="./aya.png" data-leader="aya" alt="Aya" onerror="window.__kaeosLeaderFallback(this)" />
-                  <div class="leader-fallback-emblem" aria-hidden="true">
-                    <svg viewBox="0 0 120 120" class="back-emblem-svg">
-                      <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.55"/>
-                      <polygon points="60,12 68.5,49 108,60 68.5,71 60,108 51.5,71 12,60 51.5,49" fill="currentColor"/>
-                      <polygon points="60,28 66.5,52.5 92,60 66.5,67.5 60,92 53.5,67.5 28,60 53.5,52.5" fill="currentColor" opacity="0.82" transform="rotate(45 60 60)"/>
-                      <circle cx="60" cy="60" r="12" fill="#141210" stroke="currentColor" stroke-width="2"/>
-                      <polygon points="60,53 62,58 67,60 62,62 60,67 58,62 53,60 58,58" fill="currentColor"/>
-                    </svg>
-                  </div>
-                </div>
-                <div class="tarot-back-divider"></div>
-                <span class="tarot-enter-pill">✦ Enter Circle III ✦</span>
-                <div class="tarot-back-foot">✦  THE STAR  ✦</div>
-              </div>
+        <!-- III. THE STAR -->
+        <button class="fan-card fan-right" data-enter-circle="Etoile" type="button">
+          <div class="fan-card-frame">
+            <span class="fc-roman">III</span>
+            <svg viewBox="0 0 120 120" class="fc-svg" aria-hidden="true">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55"/>
+              <polygon points="60,12 66.5,51.5 108,60 66.5,68.5 60,108 53.5,68.5 12,60 53.5,51.5" fill="none" stroke="currentColor" stroke-width="1.35"/>
+              <polygon points="60,26 65,53 94,60 65,67 60,94 55,67 26,60 55,53" fill="currentColor" opacity="0.18" transform="rotate(45 60 60)"/>
+              <circle cx="60" cy="60" r="10" fill="#0B0A0D" stroke="currentColor" stroke-width="1.2"/>
+              <polygon points="60,54 61.5,58.5 66,60 61.5,61.5 60,66 58.5,61.5 54,60 58.5,58.5" fill="currentColor"/>
+            </svg>
+            <div class="fc-footer">
+              <span class="fc-name">THE STAR</span>
+              <span class="fc-oracle">AYA <span class="fc-count" data-circle-count="Etoile"></span></span>
             </div>
           </div>
         </button>
+      </div>
 
-        <!-- IV. THE WORLD (GLOBAL) -->
-        <button class="tarot-hero-card theme-global" data-enter-circle="Global" type="button">
-          <div class="tarot-card-inner">
-            <div class="tarot-face tarot-front">
-              <div class="tarot-front-inner">
-                <div class="tarot-roman">IV</div>
-                <div class="tarot-emblem-box">
-                  <svg viewBox="0 0 120 120" class="tarot-emblem-svg" aria-hidden="true">
-                    <circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 5"/>
-                    <path d="M14 60 Q60 22 106 60 Q60 98 14 60 Z" fill="#141210" stroke="currentColor" stroke-width="3.2"/>
-                    <circle cx="60" cy="60" r="16" fill="none" stroke="currentColor" stroke-width="2.8"/>
-                    <polygon points="60,49 63,57 71,60 63,63 60,71 57,63 49,60 57,57" fill="currentColor"/>
-                  </svg>
-                </div>
-                <div class="tarot-card-name">THE WORLD</div>
-                <div class="tarot-tap-pill">✦ Tap to Enter ✦</div>
-              </div>
-            </div>
-            <div class="tarot-face tarot-back">
-              <div class="tarot-inner-border">
-                <span class="t-corner tl"></span><span class="t-corner tr"></span><span class="t-corner bl"></span><span class="t-corner br"></span>
-                <span class="tarot-top-glyph">☉</span>
-                <div class="tarot-back-header">
-                  <div class="tarot-back-leader-name">GLOBAL</div>
-                  <div class="tarot-back-role">THE GRAND SANCTUARY</div>
-                </div>
-                <div class="tarot-hero-media">
-                  <img class="leader-photo" src="./world.png" data-leader="world" alt="The World" onerror="window.__kaeosLeaderFallback(this)" />
-                  <div class="leader-fallback-emblem" aria-hidden="true">
-                    <svg viewBox="0 0 120 120" class="back-emblem-svg">
-                      <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.55"/>
-                      <circle cx="60" cy="60" r="39" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/>
-                      <path d="M16 60 Q60 24 104 60 Q60 96 16 60 Z" fill="#141210" stroke="currentColor" stroke-width="3"/>
-                      <circle cx="60" cy="60" r="15" fill="none" stroke="currentColor" stroke-width="2.6"/>
-                      <polygon points="60,50 62.8,57.2 70,60 62.8,62.8 60,70 57.2,62.8 50,60 57.2,57.2" fill="currentColor"/>
-                    </svg>
-                  </div>
-                </div>
-                <div class="tarot-back-divider"></div>
-                <span class="tarot-enter-pill">✦ Enter Sanctuary ☉</span>
-                <div class="tarot-back-foot">☉  THE WORLD  ☉</div>
-              </div>
-            </div>
-          </div>
-        </button>
+      <!-- Barre de statut éditoriale live synchronisée sur Google Sheets -->
+      <div class="landing-status-strip" id="landingStatusStrip">
+        <span class="lss-dot" aria-hidden="true"></span>
+        <span class="lss-text" id="landingStatusText">ROUND 2 • ACTIVE</span>
+        <span class="lss-sep" aria-hidden="true">•</span>
+        <span class="lss-meta" id="landingStatusMeta">39 / 48 INITIATES</span>
+      </div>
+
+      <div class="landing-cta-wrap">
+        <div class="landing-draw-heading">DRAW YOUR DESTINY</div>
+        <div class="landing-actions">
+          <button class="ed-btn ed-btn-gold" id="enterSanctumBtn" type="button">
+            <span>ENTER THE SANCTUM</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="ed-btn ed-btn-ghost" id="landingDailyBtn" type="button">
+            <span>✦ DRAW DAILY ARCANA</span>
+          </button>
+        </div>
+
+        <!-- Accès rapides discrets -->
+        <div class="landing-quick-links">
+          <a href="#rankings">Alignment</a>
+          <span aria-hidden="true">·</span>
+          <a href="#hall">Debut Lineup</a>
+          <span aria-hidden="true">·</span>
+          <a href="#votes">The Scale</a>
+          <span aria-hidden="true">·</span>
+          <a href="#grimoire">Grimoire</a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       DASHBOARD PRINCIPAL — TAROT SANCTUARY (MOBILE-FIRST & DESKTOP)
+       DASHBOARD PRINCIPAL — EDITORIAL SANCTUARY
        ====================================================================== -->
   <div id="app-dashboard" class="app-dashboard">
     <header class="site-header">
       <div class="header-inner">
-        <button class="brand-btn" id="brandHomeBtn" type="button" title="Return to Tarot Menu">
-          <span class="brand-glyphs">✹ ☾ ✦</span>
+        <button class="brand-btn" id="brandHomeBtn" type="button" title="Return to Tarot Spread">
+          <svg class="brand-sigil" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+            <polygon points="16,3 18.2,13.8 29,16 18.2,18.2 16,29 13.8,18.2 3,16 13.8,13.8" fill="currentColor"/>
+          </svg>
           <span class="brand-text">
             <strong>KÆOS PROJECT</strong>
-            <small>Star KCA Academy • Season 3</small>
+            <small>SEASON 03</small>
           </span>
         </button>
 
-        <div class="circle-switcher" id="circleSwitcher">
-          <button class="circle-pill active" data-circle="Global" type="button">☉ Global</button>
-          <button class="circle-pill" data-circle="Soleil" type="button">✹ Sun</button>
-          <button class="circle-pill" data-circle="Lune" type="button">☾ Moon</button>
-          <button class="circle-pill" data-circle="Etoile" type="button">✦ Star</button>
-        </div>
-
-        <nav class="site-nav" id="nav" aria-label="Main Navigation">
-          <a href="#contestants" class="nav-link" data-route="contestants"><span class="nav-ico">✦</span><span class="nav-lbl">Initiates</span></a>
-          <a href="#rankings" class="nav-link" data-route="rankings"><span class="nav-ico">❖</span><span class="nav-lbl">Alignment</span></a>
-          <a href="#stages" class="nav-link" data-route="stages"><span class="nav-ico">♪</span><span class="nav-lbl">Stages</span></a>
-          <a href="#votes" class="nav-link" data-route="votes"><span class="nav-ico">⚖</span><span class="nav-lbl">Scale</span></a>
-          <a href="#hall" class="nav-link" id="navHallLink" data-route="hall"><span class="nav-ico">♛</span><span class="nav-lbl">Lineup</span></a>
-          <a href="#grimoire" class="nav-link" data-route="grimoire"><span class="nav-ico">☽</span><span class="nav-lbl">Grimoire</span></a>
+        <nav class="desktop-nav" aria-label="Main Navigation">
+          <a href="#contestants" class="dnav-link" data-route="contestants">Initiates</a>
+          <a href="#rankings" class="dnav-link" data-route="rankings">Alignment</a>
+          <a href="#stages" class="dnav-link" data-route="stages">Stages</a>
+          <a href="#votes" class="dnav-link" data-route="votes">The Scale</a>
+          <a href="#hall" class="dnav-link" id="dnavHallLink" data-route="hall">Lineup</a>
+          <a href="#grimoire" class="dnav-link" data-route="grimoire">Grimoire</a>
         </nav>
+
+        <div class="header-right">
+          <span class="round-live-pill" id="headerRoundPill">ROUND 2 • ACTIVE</span>
+          <button class="icon-btn" id="quickDailyBtn" type="button" title="Draw a Random Arcana">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="5" y="3" width="14" height="18" rx="2"/>
+              <path d="M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2L12 8z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre fine et fluide des 4 Cercles -->
+      <div class="circle-bar-wrap">
+        <div class="circle-bar" id="circleBar">
+          <button class="circle-chip active" data-circle="Global" type="button">☉ All</button>
+          <button class="circle-chip" data-circle="Soleil" type="button">✹ Sun</button>
+          <button class="circle-chip" data-circle="Lune" type="button">☾ Moon</button>
+          <button class="circle-chip" data-circle="Etoile" type="button">✦ Star</button>
+        </div>
       </div>
     </header>
-
-    <!-- Slim 1-row sticky Circle switcher on mobile -->
-    <div class="mobile-circle-sticky" id="mobileCircleSwitcher">
-      <div class="mobile-circle-track">
-        <button class="circle-pill active" data-circle="Global" type="button">☉ All</button>
-        <button class="circle-pill" data-circle="Soleil" type="button">✹ Sun</button>
-        <button class="circle-pill" data-circle="Lune" type="button">☾ Moon</button>
-        <button class="circle-pill" data-circle="Etoile" type="button">✦ Star</button>
-      </div>
-    </div>
 
     <main id="app-main" class="app-main">
       <div class="loading-sanctuary">
@@ -280,13 +184,55 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>✹ ☾ ✦ <strong>STAR KCA ACADEMY — SEASON 3 : KÆOS PROJECT</strong></span>
+        <span><strong>KÆOS PROJECT</strong> — Star KCA Academy Season 3</span>
         <span>
           <a href="https://www.instagram.com/star_kca_academy.svs/" target="_blank" rel="noopener noreferrer">@star_kca_academy.svs</a>
-          &nbsp;•&nbsp; The Oracles' Sanctuary
+          &nbsp;•&nbsp; Keep An Eye On Us
         </span>
       </div>
     </footer>
+
+    <!-- DOCK FLOTTANT VERRE FUMÉ (MOBILE) -->
+    <nav class="floating-dock" aria-label="Mobile Navigation">
+      <a href="#contestants" class="dock-item" data-route="contestants" title="Initiates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 9l1 2.2L15.2 12 13 13l-1 2.2L11 13l-2.2-1L11 11.2 12 9z"/></svg>
+        <span>Cards</span>
+      </a>
+      <a href="#rankings" class="dock-item" data-route="rankings" title="Alignment">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18l5-6 4 3 7-9"/><circle cx="20" cy="6" r="1.5" fill="currentColor"/></svg>
+        <span>Ranks</span>
+      </a>
+      <a href="#stages" class="dock-item" data-route="stages" title="Stages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>
+        <span>Stages</span>
+      </a>
+      <a href="#votes" class="dock-item" data-route="votes" title="The Scale">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M5 8h14M7 8l-2 5h4l-2-5zm10 0l-2 5h4l-2-5zM8 20h8"/></svg>
+        <span>Scale</span>
+      </a>
+      <a href="#hall" class="dock-item" id="dockHallLink" data-route="hall" title="Lineup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l2-9 5 4 2-6 2 6 5-4 2 9H3z"/></svg>
+        <span>Lineup</span>
+      </a>
+      <a href="#grimoire" class="dock-item" data-route="grimoire" title="Grimoire">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v17H6.5A2.5 2.5 0 004 22V5.5z"/><path d="M8 7h8M8 11h6"/></svg>
+        <span>Lore</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- MODALE DAILY ARCANA (RETOURNEMENT 3D PHYSIQUE) -->
+  <div id="dailyModal" class="daily-modal" aria-hidden="true">
+    <div class="daily-backdrop" id="dailyBackdrop"></div>
+    <div class="daily-sheet" role="dialog" aria-modal="true" aria-label="Daily Arcana Draw">
+      <button class="daily-close" id="dailyCloseBtn" type="button" aria-label="Close">✕</button>
+      <div class="daily-kicker">✦ ORACLE'S DRAW • DAILY ARCANA ✦</div>
+      <div id="dailyCardStage" class="daily-card-stage"></div>
+      <div class="daily-actions">
+        <button class="ed-btn ed-btn-ghost" id="dailyRedrawBtn" type="button">↻ Draw Another</button>
+        <a class="ed-btn ed-btn-gold" id="dailyOpenProfileBtn" href="#contestants">Open Lookbook →</a>
+      </div>
+    </div>
   </div>
 
   <script src="./site.js"></script>
