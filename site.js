@@ -462,10 +462,13 @@
     search: '',
     statusFilter: 'all',
     rankingsRound: 'ROUND_1',
+    userPickedRankingsRound: false,
     rankingsView: 'official',
     openDrawerId: null,
     stagesRound: 'ROUND_2',
-    votesRound: 'ROUND_1',
+    userPickedStagesRound: false,
+    votesRound: 'ROUND_2',
+    userPickedVotesRound: false,
     grimoireTab: 'cycles',
     selectedChallengerId: null,
     lineupAnimatedOnce: false,
@@ -474,7 +477,7 @@
       active_round: 'ROUND_2',
       record_label: 'ROUND 2 SUBMISSION DEADLINE',
       record_deadline: '',
-      vote_round: 'ROUND_1',
+      vote_round: '',
       vote_deadline: '',
       vote_form_url: CONFIG.DEFAULT_VOTE_FORM_URL,
       show_live_votes: 'OUI',
@@ -589,7 +592,7 @@
     enrichRound2ConceptTeams(state.contestants, state.roundsPopulated);
     state.rankingsRound = 'ROUND_1';
     state.stagesRound = 'ROUND_2';
-    state.votesRound = 'ROUND_1';
+    state.votesRound = 'ROUND_2';
   }
 
   async function syncAllSheets(isBg = false) {
@@ -725,12 +728,16 @@
 
     const latest = getLatestActiveRound();
     const latestScored = getLatestScoredRound();
-    if (!state.roundsPopulated.includes(state.rankingsRound)) state.rankingsRound = latestScored;
+    if (!state.userPickedRankingsRound || !state.roundsPopulated.includes(state.rankingsRound)) {
+      state.rankingsRound = latestScored;
+    }
     const stageRounds = getStagesAvailableRounds();
-    if (!stageRounds.includes(state.stagesRound)) state.stagesRound = stageRounds[stageRounds.length - 1] || latest;
+    if (!state.userPickedStagesRound || !stageRounds.includes(state.stagesRound)) {
+      state.stagesRound = stageRounds[stageRounds.length - 1] || latest;
+    }
     const voteRounds = getVoteAvailableRounds();
-    if (!voteRounds.includes(state.votesRound)) {
-      state.votesRound = voteRounds.includes(state.liveConfig.vote_round) ? state.liveConfig.vote_round : (voteRounds[voteRounds.length - 1] || 'ROUND_1');
+    if (!state.userPickedVotesRound || !voteRounds.includes(state.votesRound)) {
+      state.votesRound = getDefaultVoteRound(voteRounds);
     }
 
     updateLandingLiveMeta();
@@ -762,6 +769,29 @@
   function getVoteAvailableRounds() {
     const set = new Set([...state.roundsPopulated, ...Object.keys(state.votesByRound)]);
     return ROUNDS_META.map((r) => r.id).filter((id) => id !== 'PRERANK' && set.has(id));
+  }
+
+  function getDefaultVoteRound(voteRounds) {
+    const orderIdx = (id) => ROUNDS_META.findIndex((r) => r.id === id);
+    const cfgVote = state.liveConfig.vote_round;
+    const latestActive = getLatestActiveRound();
+    const latestAvailable = voteRounds[voteRounds.length - 1] || 'ROUND_1';
+
+    if (cfgVote && cfgVote !== 'PRERANK' && voteRounds.includes(cfgVote)) {
+      const cfgFinalized = Object.values(state.contestants).some((c) => {
+        const st = c.rounds[cfgVote]?.status;
+        return st === 'saved_public' || st === 'eliminated';
+      });
+      if (!cfgFinalized) return cfgVote;
+      if (latestActive && latestActive !== 'PRERANK' && voteRounds.includes(latestActive) && orderIdx(latestActive) > orderIdx(cfgVote)) {
+        return latestActive;
+      }
+      return cfgVote;
+    }
+    if (latestActive && latestActive !== 'PRERANK' && voteRounds.includes(latestActive)) {
+      return latestActive;
+    }
+    return latestAvailable;
   }
 
   function getStagesAvailableRounds() {
@@ -1605,7 +1635,7 @@
       ` : ''}
     `;
 
-    main.querySelector('#rankingsRoundSel')?.addEventListener('change', (e) => { state.rankingsRound = e.target.value; state.openDrawerId = null; renderRankingsView(main); });
+    main.querySelector('#rankingsRoundSel')?.addEventListener('change', (e) => { state.rankingsRound = e.target.value; state.userPickedRankingsRound = true; state.openDrawerId = null; renderRankingsView(main); });
     main.querySelector('#rankingsViewSel')?.addEventListener('change', (e) => { state.rankingsView = e.target.value; renderRankingsView(main); });
     main.querySelectorAll('[data-toggle-drawer]').forEach((b) => b.addEventListener('click', () => {
       state.openDrawerId = state.openDrawerId === b.dataset.toggleDrawer ? null : b.dataset.toggleDrawer;
@@ -2054,6 +2084,7 @@
 
     main.querySelector('#votesRoundSel')?.addEventListener('change', (e) => {
       state.votesRound = e.target.value;
+      state.userPickedVotesRound = true;
       renderVotesView(main);
     });
   }
@@ -2168,6 +2199,7 @@
 
     main.querySelector('#stagesRoundSel')?.addEventListener('change', (e) => {
       state.stagesRound = e.target.value;
+      state.userPickedStagesRound = true;
       renderStagesView(main);
     });
   }
