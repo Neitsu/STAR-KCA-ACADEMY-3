@@ -203,7 +203,7 @@ a:hover { color: var(--gold-bright); }
 }
 
 /* ==========================================================================
-   1. LANDING HERO — ÉVENTAIL DE 3 CARTES TAROT + STATUT LIVE
+   1. LANDING HERO — 3 CARTES TAROT DES LEADERS (PORTRAITS + ÉVENTAIL / TRIADE)
    ========================================================================== */
 .landing-menu {
   position: relative;
@@ -212,12 +212,12 @@ a:hover { color: var(--gold-bright); }
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 28px 18px 40px;
+  padding: 28px 18px 36px;
 }
 .landing-menu.active { display: flex; }
 
 .landing-inner {
-  width: min(920px, 100%);
+  width: min(940px, 100%);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -226,7 +226,7 @@ a:hover { color: var(--gold-bright); }
 
 .landing-eyebrow {
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.32em;
   color: var(--gold);
@@ -236,11 +236,11 @@ a:hover { color: var(--gold-bright); }
 .landing-title {
   margin-top: 8px;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 6.2vw, 4.4rem);
+  font-size: clamp(2.1rem, 6vw, 4.2rem);
   font-weight: 600;
   letter-spacing: 0.16em;
   color: var(--gold-bright);
-  line-height: 1.08;
+  line-height: 1.06;
   text-shadow: 0 0 42px rgba(223, 190, 122, 0.16);
 }
 
@@ -248,133 +248,25 @@ a:hover { color: var(--gold-bright); }
   margin-top: 6px;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1rem, 2.2vw, 1.28rem);
+  font-size: clamp(0.98rem, 2vw, 1.24rem);
   color: var(--text-soft);
   letter-spacing: 0.04em;
 }
 
-/* Éventail 3 cartes avec respiration douce et soulèvement au survol */
-.tarot-fan {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 356px;
-  width: 100%;
-  max-width: 640px;
-  margin: 26px 0 18px;
-}
-.tarot-fan::before {
-  content: '';
-  position: absolute;
-  width: 420px;
-  height: 260px;
-  background: radial-gradient(ellipse closest-side, rgba(223, 190, 122, 0.13), transparent 100%);
-  pointer-events: none;
-}
-
-@keyframes fanFloat {
-  0%, 100% { margin-top: 0px; }
-  50% { margin-top: -6px; }
-}
-
-.fan-card {
-  position: absolute;
-  width: 198px;
-  height: 314px;
-  border-radius: 14px;
-  border: 1px solid rgba(223, 190, 122, 0.42);
-  background: linear-gradient(168deg, #17151A 0%, #0E0D11 58%, #09080B 100%);
-  padding: 9px;
-  cursor: pointer;
-  color: var(--gold);
-  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(247, 232, 195, 0.14);
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-  transform-origin: 50% 110%;
-  animation: fanFloat 5.6s ease-in-out infinite;
-}
-
-.fan-left   { transform: translateX(-126px) translateY(14px) rotate(-13deg); z-index: 1; animation-delay: 0s; }
-.fan-center { transform: translateX(0) translateY(-6px) rotate(0deg); z-index: 3; animation-delay: 1.4s; }
-.fan-right  { transform: translateX(126px) translateY(14px) rotate(13deg); z-index: 2; animation-delay: 2.8s; }
-
-.fan-card:hover, .fan-card:focus-visible {
-  border-color: var(--gold-bright);
-  box-shadow: 0 30px 68px rgba(0, 0, 0, 0.92), 0 0 38px rgba(223, 190, 122, 0.24);
-  z-index: 6;
-  outline: none;
-  animation-play-state: paused;
-}
-.fan-left:hover   { transform: translateX(-140px) translateY(-16px) rotate(-9deg) scale(1.05); }
-.fan-center:hover { transform: translateX(0) translateY(-28px) rotate(0deg) scale(1.06); }
-.fan-right:hover  { transform: translateX(140px) translateY(-16px) rotate(9deg) scale(1.05); }
-
-.fan-card-frame {
-  width: 100%;
-  height: 100%;
-  border: 1px solid rgba(223, 190, 122, 0.3);
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 10px 14px;
-  background: radial-gradient(circle at 50% 45%, rgba(223, 190, 122, 0.06), transparent 72%);
-  transition: border-color 0.3s ease;
-}
-.fan-card:hover .fan-card-frame { border-color: rgba(247, 232, 195, 0.65); }
-
-.fc-roman {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
-  color: var(--gold-bright);
-  opacity: 0.85;
-}
-
-.fc-svg {
-  width: 112px;
-  height: 112px;
-  color: var(--gold-bright);
-  filter: drop-shadow(0 0 12px rgba(223, 190, 122, 0.16));
-  transition: transform 0.4s ease;
-}
-.fan-card:hover .fc-svg { transform: scale(1.05); }
-
-.fc-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-}
-.fc-name {
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--gold-bright);
-}
-.fc-oracle {
-  font-size: 0.58rem;
-  letter-spacing: 0.2em;
-  color: var(--muted);
-}
-.fc-count { color: var(--gold); opacity: 0.85; }
-
-/* Barre de statut éditoriale live sur l'accueil */
+/* Barre de statut éditoriale live (discrète, sous le titre) */
 .landing-status-strip {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 6px 16px;
+  padding: 5px 15px;
   border-radius: 999px;
   border: 1px solid var(--gold-hair);
-  background: rgba(15, 14, 18, 0.8);
+  background: rgba(15, 14, 18, 0.78);
   font-family: var(--font-display);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   letter-spacing: 0.16em;
   color: var(--gold-bright);
-  margin-bottom: 14px;
+  margin-top: 14px;
 }
 @keyframes softPulseDot {
   0%, 100% { opacity: 0.55; transform: scale(0.95); }
@@ -391,18 +283,173 @@ a:hover { color: var(--gold-bright); }
 .lss-sep { color: var(--gold-muted); }
 .lss-meta { color: var(--text-soft); }
 
+/* Éventail 3 cartes sur PC — espacé pour voir les 3 visages sans coupure + soulèvement au survol */
+.tarot-fan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 364px;
+  width: 100%;
+  max-width: 720px;
+  margin: 26px 0 24px;
+}
+.tarot-fan::before {
+  content: '';
+  position: absolute;
+  width: 520px;
+  height: 280px;
+  background: radial-gradient(ellipse closest-side, rgba(223, 190, 122, 0.13), transparent 100%);
+  pointer-events: none;
+}
+
+@keyframes fanFloat {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: -6px; }
+}
+
+.fan-card {
+  position: absolute;
+  width: 210px;
+  height: 326px;
+  border-radius: 15px;
+  border: 1px solid rgba(223, 190, 122, 0.44);
+  background: linear-gradient(170deg, #17151B 0%, #0D0C10 60%, #08070A 100%);
+  padding: 8px;
+  cursor: pointer;
+  color: var(--gold);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.84), inset 0 1px 0 rgba(247, 232, 195, 0.14);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  transform-origin: 50% 110%;
+  animation: fanFloat 5.8s ease-in-out infinite;
+}
+
+.fan-left   { transform: translateX(-182px) translateY(14px) rotate(-8.5deg); z-index: 1; animation-delay: 0s; }
+.fan-center { transform: translateX(0) translateY(-8px) rotate(0deg); z-index: 3; animation-delay: 1.4s; }
+.fan-right  { transform: translateX(182px) translateY(14px) rotate(8.5deg); z-index: 2; animation-delay: 2.8s; }
+
+.fan-card:hover, .fan-card:focus-visible {
+  border-color: var(--gold-bright);
+  box-shadow: 0 30px 68px rgba(0, 0, 0, 0.92), 0 0 38px rgba(223, 190, 122, 0.25);
+  z-index: 6;
+  outline: none;
+  animation-play-state: paused;
+}
+.fan-left:hover   { transform: translateX(-190px) translateY(-14px) rotate(-6deg) scale(1.05); }
+.fan-center:hover { transform: translateX(0) translateY(-28px) rotate(0deg) scale(1.06); }
+.fan-right:hover  { transform: translateX(190px) translateY(-14px) rotate(6deg) scale(1.05); }
+
+.fan-card-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(223, 190, 122, 0.3);
+  border-radius: 9px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #0A090D;
+  transition: border-color 0.3s ease;
+}
+.fan-card:hover .fan-card-frame { border-color: rgba(247, 232, 195, 0.65); }
+
+.fc-top {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+}
+.fc-roman {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--gold-bright);
+}
+.fc-glyph {
+  font-size: 0.78rem;
+  color: var(--gold-bright);
+  opacity: 0.9;
+}
+
+/* Zone portrait leader + filigrane Tarot gravé derrière */
+.fc-media {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 34%, rgba(223, 190, 122, 0.14), #0A090D 74%);
+  overflow: hidden;
+}
+.fc-bg-svg {
+  position: absolute;
+  width: 136px;
+  height: 136px;
+  color: var(--gold);
+  opacity: 0.22;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+.fc-media.is-fallback .fc-bg-svg {
+  width: 112px;
+  height: 112px;
+  opacity: 0.92;
+  color: var(--gold-bright);
+  filter: drop-shadow(0 0 12px rgba(223, 190, 122, 0.18));
+}
+.fc-portrait {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 86%;
+  align-self: flex-start;
+  object-fit: cover;
+  object-position: center 16%;
+  mask-image: linear-gradient(180deg, #000 56%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 56%, transparent 100%);
+  filter: contrast(1.03) brightness(0.96);
+  transition: transform 0.45s ease, filter 0.35s ease;
+}
+.fan-card:hover .fc-portrait {
+  transform: scale(1.04);
+  filter: contrast(1.05) brightness(1.04);
+}
+.fc-media.is-fallback .fc-portrait { display: none; }
+
+.fc-footer {
+  position: relative;
+  z-index: 4;
+  padding: 26px 10px 13px;
+  background: linear-gradient(180deg, transparent 0%, rgba(9, 8, 12, 0.88) 46%, rgba(9, 8, 12, 0.99) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.fc-name {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold-bright);
+}
+.fc-oracle {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  color: var(--text-soft);
+}
+.fc-count { color: var(--gold); opacity: 0.9; }
+
 .landing-cta-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 13px;
-}
-.landing-draw-heading {
-  font-family: var(--font-display);
-  font-size: clamp(1.06rem, 2.4vw, 1.48rem);
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  color: var(--text);
+  gap: 14px;
 }
 .landing-actions {
   display: flex;
@@ -411,13 +458,12 @@ a:hover { color: var(--gold-bright); }
   justify-content: center;
 }
 .landing-quick-links {
-  margin-top: 6px;
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
   justify-content: center;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1621,15 +1667,69 @@ a:hover { color: var(--gold-bright); }
 
   .ed-input, .ed-select { font-size: 16px; min-height: 40px; }
 
-  /* Landing Eventail mobile */
-  .tarot-fan { height: 274px; margin: 16px 0 12px; }
-  .fan-card { width: 144px; height: 230px; padding: 7px; border-radius: 12px; }
-  .fan-left  { transform: translateX(-78px) translateY(12px) rotate(-13deg); }
-  .fan-right { transform: translateX(78px) translateY(12px) rotate(13deg); }
-  .fc-svg { width: 78px; height: 78px; }
-  .fc-name { font-size: 0.74rem; letter-spacing: 0.14em; }
-  .fc-oracle { font-size: 0.5rem; }
-  .landing-status-strip { font-size: 0.56rem; padding: 5px 12px; }
+  /* Landing Mobile — Ultra-épuré, tient dans 1 écran, 3 visages 100 % visibles sans chevauchement */
+  .landing-menu {
+    padding: 20px 14px calc(24px + env(safe-area-inset-bottom));
+  }
+  .landing-eyebrow { font-size: 0.6rem; letter-spacing: 0.24em; }
+  .landing-title { font-size: 2.05rem; letter-spacing: 0.12em; margin-top: 6px; }
+  .landing-sub { display: none; }
+  .landing-status-strip {
+    margin-top: 10px;
+    font-size: 0.54rem;
+    padding: 4px 12px;
+    gap: 7px;
+  }
+
+  /* Triade cérémonielle 3 colonnes nettes (zéro superposition sur les visages des 3 leaders !) */
+  .tarot-fan {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    height: auto;
+    max-width: 430px;
+    margin: 26px 0 24px;
+    align-items: end;
+  }
+  .tarot-fan::before { width: 290px; height: 180px; }
+  .fan-card {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4.65;
+    padding: 5px;
+    border-radius: 11px;
+    transform: none;
+    animation: none;
+  }
+  .fan-left, .fan-right { transform: none; z-index: 1; }
+  .fan-center { transform: translateY(-10px); z-index: 2; border-color: rgba(223, 190, 122, 0.62); }
+  .fan-left:hover, .fan-right:hover { transform: translateY(-4px); }
+  .fan-center:hover { transform: translateY(-14px); }
+  .fan-card:active { transform: scale(0.97); }
+  .fan-card-frame { border-radius: 7px; }
+  .fan-card .ed-corner { width: 6px; height: 6px; }
+  .fc-top { padding: 7px 8px 0; }
+  .fc-roman { font-size: 0.52rem; letter-spacing: 0.14em; }
+  .fc-glyph { font-size: 0.62rem; }
+  .fc-bg-svg { width: 74px; height: 74px; }
+  .fc-media.is-fallback .fc-bg-svg { width: 64px; height: 64px; }
+  .fc-footer { padding: 18px 4px 8px; gap: 2px; }
+  .fc-name { font-size: 0.62rem; letter-spacing: 0.1em; }
+  .fc-oracle { font-size: 0.48rem; letter-spacing: 0.12em; }
+
+  .landing-cta-wrap { width: 100%; max-width: 320px; gap: 8px; }
+  .landing-actions { flex-direction: column; width: 100%; gap: 8px; }
+  #enterSanctumBtn { width: 100%; padding: 12px 18px; font-size: 0.72rem; }
+  .landing-daily-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    font-size: 0.64rem;
+    color: var(--gold);
+    opacity: 0.85;
+  }
+  .landing-quick-links { display: none; }
 
   /* Deck mobile */
   .deck-arena { height: 430px; }

@@ -362,11 +362,16 @@
     const tries = [
       `./FC/${cap}.png`,
       `./FC/${lid}.png`,
+      `./FC/${cap}.jpg`,
+      `./FC/${lid}.jpg`,
+      `./FC/${lid}.webp`,
+      `./fc/${cap}.png`,
+      `./fc/${lid}.png`,
       `./${lid}.png`,
       `./${cap}.png`,
       `./candidat/${cap}.png`,
       `./candidat/${lid}.png`,
-      ...(window.location.pathname.includes('/site/') ? [`../FC/${cap}.png`, `../CONTESTANTS/candidat/${cap}.png`, `../${lid}.png`] : []),
+      ...(window.location.pathname.includes('/site/') ? [`../FC/${cap}.png`, `../FC/${lid}.png`, `../${lid}.png`, `../CONTESTANTS/candidat/${cap}.png`] : []),
     ];
     if (step < tries.length) {
       img.dataset.lfbStep = String(step + 1);
@@ -378,6 +383,8 @@
     } else {
       img.dataset.lfbDone = '1';
       img.style.display = 'none';
+      const mediaWrap = img.closest('.fc-media');
+      if (mediaWrap) mediaWrap.classList.add('is-fallback');
     }
   };
 
@@ -450,7 +457,7 @@
     route: 'landing',
     profileId: null,
     profileSelectedRound: null,
-    initiatesMode: window.innerWidth <= 768 ? 'deck' : 'grid',
+    initiatesMode: 'grid',
     deckIndex: 0,
     search: '',
     statusFilter: 'all',
@@ -1278,8 +1285,8 @@
 
       <div class="initiates-toolbar">
         <div class="view-seg" role="tablist">
-          <button class="view-seg-btn ${state.initiatesMode === 'deck' ? 'active' : ''}" data-imode="deck" type="button">✦ Tarot Deck</button>
           <button class="view-seg-btn ${state.initiatesMode === 'grid' ? 'active' : ''}" data-imode="grid" type="button">❖ Gallery</button>
+          <button class="view-seg-btn ${state.initiatesMode === 'deck' ? 'active' : ''}" data-imode="deck" type="button">✦ Tarot Deck</button>
         </div>
         <div class="toolbar-filters">
           <input type="text" class="ed-input" id="searchContestant" placeholder="Search initiate..." value="${escHtml(state.search)}" />

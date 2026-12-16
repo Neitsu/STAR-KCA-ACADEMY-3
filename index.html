@@ -18,7 +18,7 @@
   <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
 
   <!-- ======================================================================
-       LANDING HERO — ÉVENTAIL TAROT 3 CERCLES + STATUT LIVE + ACCESS GLOBAL
+       LANDING HERO — 3 CARTES TAROT DES ORACLES (PORTRAITS + ÉVENTAIL / TRIADE)
        ====================================================================== -->
   <section id="landing-menu" class="landing-menu active">
     <div class="landing-inner">
@@ -26,28 +26,39 @@
       <h1 class="landing-title">KÆOS PROJECT</h1>
       <p class="landing-sub">The Tarot Vocal Survival Show</p>
 
-      <!-- Éventail 3 cartes des Cercles (respiration douce + soulèvement au survol) -->
+      <!-- Barre de statut éditoriale live (fine et discrète) -->
+      <div class="landing-status-strip" id="landingStatusStrip">
+        <span class="lss-dot" aria-hidden="true"></span>
+        <span class="lss-text" id="landingStatusText">ROUND 2 • ACTIVE</span>
+        <span class="lss-sep" aria-hidden="true">•</span>
+        <span class="lss-meta" id="landingStatusMeta">39 / 48 INITIATES</span>
+      </div>
+
+      <!-- 3 Cartes Tarot des Leaders (Éventail sur PC, Triade nette 3 colonnes sur Mobile) -->
       <div class="tarot-fan" id="landingFan" role="group" aria-label="Choose a Circle">
-        <!-- I. THE SUN -->
+        <!-- I. THE SUN (NEITSU) -->
         <button class="fan-card fan-left" data-enter-circle="Soleil" type="button">
           <div class="fan-card-frame">
-            <span class="fc-roman">I</span>
-            <svg viewBox="0 0 120 120" class="fc-svg" aria-hidden="true">
-              <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55"/>
-              <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-                <line x1="60" y1="10" x2="60" y2="30"/><line x1="60" y1="90" x2="60" y2="110"/>
-                <line x1="10" y1="60" x2="30" y2="60"/><line x1="90" y1="60" x2="110" y2="60"/>
-                <line x1="25" y1="25" x2="39" y2="39"/><line x1="81" y1="81" x2="95" y2="95"/>
-                <line x1="95" y1="25" x2="81" y2="39"/><line x1="39" y1="81" x2="25" y2="95"/>
-                <line x1="41" y1="14" x2="48" y2="31"/><line x1="72" y1="89" x2="79" y2="106"/>
-                <line x1="79" y1="14" x2="72" y2="31"/><line x1="48" y1="89" x2="41" y2="106"/>
-                <line x1="14" y1="41" x2="31" y2="48"/><line x1="89" y1="72" x2="106" y2="79"/>
-                <line x1="106" y1="41" x2="89" y2="48"/><line x1="31" y1="72" x2="14" y2="79"/>
-              </g>
-              <circle cx="60" cy="60" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/>
-              <circle cx="60" cy="60" r="14" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.65"/>
-              <polygon points="60,51 62.2,57.8 69,60 62.2,62.2 60,69 57.8,62.2 51,60 57.8,57.8" fill="currentColor"/>
-            </svg>
+            <span class="ed-corner tl"></span><span class="ed-corner tr"></span>
+            <span class="ed-corner bl"></span><span class="ed-corner br"></span>
+            <div class="fc-top">
+              <span class="fc-roman">I</span>
+              <span class="fc-glyph" aria-hidden="true">✹</span>
+            </div>
+            <div class="fc-media">
+              <svg viewBox="0 0 120 120" class="fc-bg-svg" aria-hidden="true">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55"/>
+                <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                  <line x1="60" y1="10" x2="60" y2="30"/><line x1="60" y1="90" x2="60" y2="110"/>
+                  <line x1="10" y1="60" x2="30" y2="60"/><line x1="90" y1="60" x2="110" y2="60"/>
+                  <line x1="25" y1="25" x2="39" y2="39"/><line x1="81" y1="81" x2="95" y2="95"/>
+                  <line x1="95" y1="25" x2="81" y2="39"/><line x1="39" y1="81" x2="25" y2="95"/>
+                </g>
+                <circle cx="60" cy="60" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                <polygon points="60,51 62.2,57.8 69,60 62.2,62.2 60,69 57.8,62.2 51,60 57.8,57.8" fill="currentColor"/>
+              </svg>
+              <img class="fc-portrait" src="./FC/Neitsu.png" data-leader="neitsu" alt="Neitsu — Oracle of the Sun" onerror="window.__kaeosLeaderFallback(this)" />
+            </div>
             <div class="fc-footer">
               <span class="fc-name">THE SUN</span>
               <span class="fc-oracle">NEITSU <span class="fc-count" data-circle-count="Soleil"></span></span>
@@ -55,18 +66,24 @@
           </div>
         </button>
 
-        <!-- II. THE MOON -->
+        <!-- II. THE MOON (KAINA) -->
         <button class="fan-card fan-center" data-enter-circle="Lune" type="button">
           <div class="fan-card-frame">
-            <span class="fc-roman">II</span>
-            <svg viewBox="0 0 120 120" class="fc-svg" aria-hidden="true">
-              <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55"/>
-              <path d="M 76 28.5 A 35 35 0 1 0 76 91.5 A 30.5 30.5 0 0 1 76 28.5 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M 73 33.5 A 29 29 0 1 0 73 86.5 A 26.5 26.5 0 0 1 73 33.5 Z" fill="currentColor" opacity="0.16"/>
-              <polygon points="78,51 80.2,57.8 87,60 80.2,62.2 78,69 75.8,62.2 69,60 75.8,57.8" fill="currentColor"/>
-              <polygon points="90,37 91.4,40.6 95,42 91.4,43.4 90,47 88.6,43.4 85,42 88.6,40.6" fill="currentColor" opacity="0.8"/>
-              <circle cx="88" cy="79" r="1.6" fill="currentColor" opacity="0.7"/>
-            </svg>
+            <span class="ed-corner tl"></span><span class="ed-corner tr"></span>
+            <span class="ed-corner bl"></span><span class="ed-corner br"></span>
+            <div class="fc-top">
+              <span class="fc-roman">II</span>
+              <span class="fc-glyph" aria-hidden="true">☾</span>
+            </div>
+            <div class="fc-media">
+              <svg viewBox="0 0 120 120" class="fc-bg-svg" aria-hidden="true">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55"/>
+                <path d="M 76 28.5 A 35 35 0 1 0 76 91.5 A 30.5 30.5 0 0 1 76 28.5 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M 73 33.5 A 29 29 0 1 0 73 86.5 A 26.5 26.5 0 0 1 73 33.5 Z" fill="currentColor" opacity="0.16"/>
+                <polygon points="78,51 80.2,57.8 87,60 80.2,62.2 78,69 75.8,62.2 69,60 75.8,57.8" fill="currentColor"/>
+              </svg>
+              <img class="fc-portrait" src="./FC/Kaina.png" data-leader="kaina" alt="Kaina — Oracle of the Moon" onerror="window.__kaeosLeaderFallback(this)" />
+            </div>
             <div class="fc-footer">
               <span class="fc-name">THE MOON</span>
               <span class="fc-oracle">KAINA <span class="fc-count" data-circle-count="Lune"></span></span>
@@ -74,17 +91,25 @@
           </div>
         </button>
 
-        <!-- III. THE STAR -->
+        <!-- III. THE STAR (AYA) -->
         <button class="fan-card fan-right" data-enter-circle="Etoile" type="button">
           <div class="fan-card-frame">
-            <span class="fc-roman">III</span>
-            <svg viewBox="0 0 120 120" class="fc-svg" aria-hidden="true">
-              <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55"/>
-              <polygon points="60,12 66.5,51.5 108,60 66.5,68.5 60,108 53.5,68.5 12,60 53.5,51.5" fill="none" stroke="currentColor" stroke-width="1.35"/>
-              <polygon points="60,26 65,53 94,60 65,67 60,94 55,67 26,60 55,53" fill="currentColor" opacity="0.18" transform="rotate(45 60 60)"/>
-              <circle cx="60" cy="60" r="10" fill="#0B0A0D" stroke="currentColor" stroke-width="1.2"/>
-              <polygon points="60,54 61.5,58.5 66,60 61.5,61.5 60,66 58.5,61.5 54,60 58.5,58.5" fill="currentColor"/>
-            </svg>
+            <span class="ed-corner tl"></span><span class="ed-corner tr"></span>
+            <span class="ed-corner bl"></span><span class="ed-corner br"></span>
+            <div class="fc-top">
+              <span class="fc-roman">III</span>
+              <span class="fc-glyph" aria-hidden="true">✦</span>
+            </div>
+            <div class="fc-media">
+              <svg viewBox="0 0 120 120" class="fc-bg-svg" aria-hidden="true">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55"/>
+                <polygon points="60,12 66.5,51.5 108,60 66.5,68.5 60,108 53.5,68.5 12,60 53.5,51.5" fill="none" stroke="currentColor" stroke-width="1.35"/>
+                <polygon points="60,26 65,53 94,60 65,67 60,94 55,67 26,60 55,53" fill="currentColor" opacity="0.18" transform="rotate(45 60 60)"/>
+                <circle cx="60" cy="60" r="10" fill="#0B0A0D" stroke="currentColor" stroke-width="1.2"/>
+                <polygon points="60,54 61.5,58.5 66,60 61.5,61.5 60,66 58.5,61.5 54,60 58.5,58.5" fill="currentColor"/>
+              </svg>
+              <img class="fc-portrait" src="./FC/Aya.png" data-leader="aya" alt="Aya — Oracle of the Star" onerror="window.__kaeosLeaderFallback(this)" />
+            </div>
             <div class="fc-footer">
               <span class="fc-name">THE STAR</span>
               <span class="fc-oracle">AYA <span class="fc-count" data-circle-count="Etoile"></span></span>
@@ -93,27 +118,18 @@
         </button>
       </div>
 
-      <!-- Barre de statut éditoriale live synchronisée sur Google Sheets -->
-      <div class="landing-status-strip" id="landingStatusStrip">
-        <span class="lss-dot" aria-hidden="true"></span>
-        <span class="lss-text" id="landingStatusText">ROUND 2 • ACTIVE</span>
-        <span class="lss-sep" aria-hidden="true">•</span>
-        <span class="lss-meta" id="landingStatusMeta">39 / 48 INITIATES</span>
-      </div>
-
       <div class="landing-cta-wrap">
-        <div class="landing-draw-heading">DRAW YOUR DESTINY</div>
         <div class="landing-actions">
           <button class="ed-btn ed-btn-gold" id="enterSanctumBtn" type="button">
             <span>ENTER THE SANCTUM</span>
             <span aria-hidden="true">→</span>
           </button>
-          <button class="ed-btn ed-btn-ghost" id="landingDailyBtn" type="button">
-            <span>✦ DRAW DAILY ARCANA</span>
+          <button class="ed-btn ed-btn-ghost landing-daily-btn" id="landingDailyBtn" type="button">
+            <span>✦ Draw Daily Arcana</span>
           </button>
         </div>
 
-        <!-- Accès rapides discrets -->
+        <!-- Accès rapides discrets (Desktop uniquement pour garder le mobile ultra épuré) -->
         <div class="landing-quick-links">
           <a href="#rankings">Alignment</a>
           <span aria-hidden="true">·</span>
