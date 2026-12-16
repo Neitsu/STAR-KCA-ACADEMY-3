@@ -362,24 +362,25 @@
     const tries = [
       `./FC/${cap}.png`,
       `./FC/${lid}.png`,
+      `./${lid}.png`,
+      `./${cap}.png`,
       `./FC/${cap}.jpg`,
       `./FC/${lid}.jpg`,
       `./FC/${lid}.webp`,
       `./fc/${cap}.png`,
       `./fc/${lid}.png`,
-      `./${lid}.png`,
-      `./${cap}.png`,
       `./candidat/${cap}.png`,
       `./candidat/${lid}.png`,
       ...(window.location.pathname.includes('/site/') ? [`../FC/${cap}.png`, `../FC/${lid}.png`, `../${lid}.png`, `../CONTESTANTS/candidat/${cap}.png`] : []),
     ];
     if (step < tries.length) {
+      const nextUrl = tries[step];
       img.dataset.lfbStep = String(step + 1);
-      if (img.getAttribute('src') === tries[step]) {
+      if (img.getAttribute('src') === nextUrl) {
         window.__kaeosLeaderFallback(img);
         return;
       }
-      img.src = tries[step];
+      img.src = nextUrl;
     } else {
       img.dataset.lfbDone = '1';
       img.style.display = 'none';
@@ -387,6 +388,25 @@
       if (mediaWrap) mediaWrap.classList.add('is-fallback');
     }
   };
+
+  function initLeaderImages(scope = document) {
+    scope.querySelectorAll('img[data-leader]').forEach((img) => {
+      if (img.dataset.lfbBound !== '1') {
+        img.dataset.lfbBound = '1';
+        img.addEventListener('error', () => window.__kaeosLeaderFallback(img));
+        img.addEventListener('load', () => {
+          if (img.naturalWidth > 0) {
+            img.style.display = '';
+            const mediaWrap = img.closest('.fc-media');
+            if (mediaWrap) mediaWrap.classList.remove('is-fallback');
+          }
+        });
+      }
+      if (img.complete && img.naturalWidth === 0) {
+        window.__kaeosLeaderFallback(img);
+      }
+    });
+  }
 
   function showToast(msg) {
     const el = document.getElementById('site-toast');
@@ -771,24 +791,37 @@
     return ROUNDS_META.map((r) => r.id).filter((id) => id !== 'PRERANK' && set.has(id));
   }
 
+  function isVoteRoundFinalized(roundId) {
+    return Object.values(state.contestants).some((c) => {
+      const st = c.rounds[roundId]?.status;
+      return st === 'saved_public' || st === 'eliminated';
+    });
+  }
+
   function getDefaultVoteRound(voteRounds) {
+    if (!voteRounds.length) return 'ROUND_2';
     const orderIdx = (id) => ROUNDS_META.findIndex((r) => r.id === id);
     const cfgVote = state.liveConfig.vote_round;
     const latestActive = getLatestActiveRound();
-    const latestAvailable = voteRounds[voteRounds.length - 1] || 'ROUND_1';
+    const latestAvailable = voteRounds[voteRounds.length - 1];
 
-    if (cfgVote && cfgVote !== 'PRERANK' && voteRounds.includes(cfgVote)) {
-      const cfgFinalized = Object.values(state.contestants).some((c) => {
-        const st = c.rounds[cfgVote]?.status;
-        return st === 'saved_public' || st === 'eliminated';
-      });
-      if (!cfgFinalized) return cfgVote;
-      if (latestActive && latestActive !== 'PRERANK' && voteRounds.includes(latestActive) && orderIdx(latestActive) > orderIdx(cfgVote)) {
-        return latestActive;
-      }
+    // 1. Si un cycle possède déjà des nominés en Shadow Zone ou des votes non clôturés, ouvrir directement le plus récent
+    for (let i = voteRounds.length - 1; i >= 0; i--) {
+      const rId = voteRounds[i];
+      if (isVoteRoundFinalized(rId)) continue;
+      const hasShadowOrVotes =
+        Object.values(state.contestants).some((c) => c.rounds[rId]?.status === 'shadow') ||
+        (state.votesByRound[rId] && Object.keys(state.votesByRound[rId]).length > 0);
+      if (hasShadowOrVotes) return rId;
+    }
+
+    // 2. Si CONFIG.vote_round est renseigné et PAS encore clôturé, le respecter
+    if (cfgVote && cfgVote !== 'PRERANK' && voteRounds.includes(cfgVote) && !isVoteRoundFinalized(cfgVote)) {
       return cfgVote;
     }
-    if (latestActive && latestActive !== 'PRERANK' && voteRounds.includes(latestActive)) {
+
+    // 3. Sinon, toujours ouvrir sur le cycle le plus avancé disponible (ex. Round 2 au lieu d'un Round 1 déjà terminé)
+    if (latestActive && latestActive !== 'PRERANK' && voteRounds.includes(latestActive) && orderIdx(latestActive) >= orderIdx(latestAvailable)) {
       return latestActive;
     }
     return latestAvailable;
@@ -1962,7 +1995,8 @@
     const hasFinalizedVerdicts = eligible.some((c) => ['saved_public', 'eliminated'].includes(c.rounds[rId]?.status));
     const showLiveVal = String(state.liveConfig.show_live_votes || 'OUI').toLowerCase();
     const isVeiled = ['non', 'no', 'false', '0', 'off', 'cache', 'caché', 'hidden', 'masque', 'masqué'].includes(showLiveVal) && !hasFinalizedVerdicts;
-    const votingOpen = Boolean(isCfgRound && !deadlinePassed && !hasFinalizedVerdicts && eligible.length > 0);
+    const hasShadowNominees = eligible.some((c) => c.rounds[rId]?.status === 'shadow');
+    const votingOpen = Boolean(!deadlinePassed && !hasFinalizedVerdicts && eligible.length > 0 && (isCfgRound || hasShadowNominees));
 
     const rows = eligible.map((c) => ({
       cand: c,
@@ -2422,6 +2456,7 @@
       renderHallView(main, false);
     }));
 
+    initLeaderImages(main);
     if (animate) triggerLineupReveal(main);
   }
 
@@ -2659,6 +2694,7 @@
   window.addEventListener('hashchange', syncRouteFromHash);
 
   initAmbientSparks();
+  initLeaderImages(document);
   ingestOfflineSeed();
   updateLandingLiveMeta();
   syncRouteFromHash();
